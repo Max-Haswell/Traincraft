@@ -557,3 +557,5 @@ key.traincraft.up=Su
 key.traincraft.down=Giù
 key.traincraft.idle=Attesa
 key.traincraft.furnace=Fornace
+key.traincraft.cameraLeft=Camera sinistra
+key.traincraft.cameraRight=Camera destra

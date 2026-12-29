@@ -4,6 +4,8 @@ package ebf.tim.entities;
 import cpw.mods.fml.client.FMLClientHandler;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import ebf.tim.utility.CommonUtil;
+import fexcraft.tmt.slim.Vec3f;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
@@ -169,7 +171,15 @@ public class EntitySeat extends Entity implements IEntityAdditionalSpawnData {
     @Override
     public void updateRiderPosition() {
         if (this.getPassenger() != null) {
-            this.getPassenger().setPosition(this.posX, this.posY+1+(getWorld().isRemote?(this.getPassenger()==Minecraft.getMinecraft().thePlayer?-0.4:-1.3):-1.5), this.posZ);
+            //apply the sideways camera offset (key.traincraft.cameraLeft/Right) so players
+            //can shift their view to look out of the cab windows (#160)
+            double offsetX = 0, offsetZ = 0;
+            if (TCKeyHandler.cameraOffset != 0 && getWorld().isRemote && this.getPassenger() == Minecraft.getMinecraft().thePlayer && this.parent != null) {
+                Vec3f side = CommonUtil.rotatePoint(new Vec3f((float) TCKeyHandler.cameraOffset, 0, 0), 0, this.parent.rotationYaw + 90, 0);
+                offsetX = side.xCoord;
+                offsetZ = side.zCoord;
+            }
+            this.getPassenger().setPosition(this.posX + offsetX, this.posY+1+(getWorld().isRemote?(this.getPassenger()==Minecraft.getMinecraft().thePlayer?-0.4:-1.3):-1.5), this.posZ + offsetZ);
         }
     }
 

@@ -362,3 +362,5 @@ builder.reqElev.name=Altitude demandée
 train.owner.name=Vous n'êtes pas le propriétaire!
 train.locked.name=Fermé
 train.unlocked.name=Ouvert
+key.traincraft.cameraLeft=Caméra gauche
+key.traincraft.cameraRight=Caméra droite

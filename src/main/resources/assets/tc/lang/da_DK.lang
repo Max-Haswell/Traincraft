@@ -1465,3 +1465,5 @@ key.traincraft.bell=Klokke
 
 tile.MFPBWigWag.name=Wig Wag Krydsning
 tile.tc:speedSign.name=Hastighedsskilt
+key.traincraft.cameraLeft=Kamera til venstre
+key.traincraft.cameraRight=Kamera til højre

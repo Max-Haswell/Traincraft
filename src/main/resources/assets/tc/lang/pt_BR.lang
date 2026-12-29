@@ -636,3 +636,5 @@ key.traincraft.showMTCScreen=Show MTC Screen
 key.traincraft.mtcOverride=Toggle MTC
 key.traincraft.overspeedOverride=Overspeed Override
 key.traincraft.toggleATO=Toggle ATO
+key.traincraft.cameraLeft=Câmera esquerda
+key.traincraft.cameraRight=Câmera direita

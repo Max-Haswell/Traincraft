@@ -1510,3 +1510,5 @@ key.traincraft.bell=Bell
 
 tile.MFPBWigWag.name=Wig Wag Crossing
 tile.tc:speedSign.name=Speed Sign
+key.traincraft.cameraLeft=Camera left
+key.traincraft.cameraRight=Camera right

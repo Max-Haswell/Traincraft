@@ -7,6 +7,7 @@ import fexcraft.tmt.slim.ModelBase;
 import mods.railcraft.api.core.items.ITrackItem;
 import mods.railcraft.api.tracks.RailTools;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockAir;
 import net.minecraft.block.BlockFalling;
 import net.minecraft.block.BlockRailBase;
 import net.minecraft.entity.item.EntityMinecart;
@@ -439,6 +440,13 @@ public class EntityTracksBuilder extends EntityRollingStock {
         CommonUtil.setBlockToAir(worldObj, x, y, z);
         ItemStack rail = builderInventory[SLOT_RAIL];
         if (!placeRailAt(this, rail, worldObj, x, y, z)) return false;
+        //only consume the rail if a rail block actually ended up at the target position:
+        //medium/large pieces can fail mid-placement, and the leftover partial piece
+        //made the next attempt report success while consuming more rails (#480)
+        Block placed = worldObj.getBlock(x, y, z);
+        if (!BlockRailBase.func_150051_a(placed) && !(placed instanceof BlockTCRail) && !(placed instanceof BlockTCRailGag)) {
+            return false;
+        }
         decrStackSize(SLOT_RAIL, 1);
         Smoke();
         return true;
@@ -521,6 +529,12 @@ public class EntityTracksBuilder extends EntityRollingStock {
         int dz = face == 1 ? -1 : face == 3 ? 1 : 0;
         int height = builderInventory[SLOT_RAIL].getItem() instanceof ItemTCRail ? 0 : getPlannedHeight() - (int) currentHeight;
         if (height != 0) height /= Math.abs(height);
+        //without horizontal motion the builder would place blocks directly below itself
+        //(the "digs vertically" behavior when descending facing the X axis)
+        if (motionX == 0 && motionZ == 0) {
+            motionY = 0;
+            return;
+        }
         if (!digAndPlace(x, y, z, dx, height, dz)) motionX = motionY = motionZ = 0;
     }
 
@@ -564,6 +578,11 @@ public class EntityTracksBuilder extends EntityRollingStock {
             ItemStack stack = builderInventory[slot];
             if (stack == null || !(stack.getItem() instanceof ItemBlock)) return true;
             replacement = Block.getBlockFromItem(stack.getItem()); metadata = stack.getItemDamage();
+        }
+        //gravity blocks (gravel, sand, etc.) would just fall into the void when placed
+        //without support below, wasting the builder's inventory (#480)
+        if (replacement instanceof BlockFalling && worldObj.getBlock(x, y - 1, z) instanceof BlockAir) {
+            return false;
         }
         Block current = worldObj.getBlock(x, y, z);
         if (current == replacement && worldObj.getBlockMetadata(x, y, z) == metadata) return true;

@@ -636,3 +636,5 @@ key.traincraft.showMTCScreen=Zobrazit MTC okno
 key.traincraft.mtcOverride=Přepnout MTC
 key.traincraft.overspeedOverride=Přepnout překročení rychlosti
 key.traincraft.toggleATO=Přepnout ATO
+key.traincraft.cameraLeft=Kamera vlevo
+key.traincraft.cameraRight=Kamera vpravo

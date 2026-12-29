@@ -33,6 +33,11 @@ public class TCKeyHandler {
     public static KeyBinding toggleATO;
     public static KeyBinding mtcOverride;
     public static KeyBinding overspeedOverride;
+    public static KeyBinding cameraLeft;
+    public static KeyBinding cameraRight;
+
+    /** sideways camera offset (in blocks) applied while riding a locomotive, for seeing out of the cab (#160) */
+    public static double cameraOffset = 0;
 
     public TCKeyHandler() {
         horn = new KeyBinding("key.traincraft.horn", Keyboard.KEY_H, "key.categories.traincraft");
@@ -49,6 +54,10 @@ public class TCKeyHandler {
         ClientRegistry.registerKeyBinding(furnace);
         bell = new KeyBinding("key.traincraft.bell", Keyboard.KEY_B, "key.categories.traincraft");
         ClientRegistry.registerKeyBinding(bell);
+        cameraLeft = new KeyBinding("key.traincraft.cameraLeft", Keyboard.KEY_N, "key.categories.traincraft");
+        ClientRegistry.registerKeyBinding(cameraLeft);
+        cameraRight = new KeyBinding("key.traincraft.cameraRight", Keyboard.KEY_COMMA, "key.categories.traincraft");
+        ClientRegistry.registerKeyBinding(cameraRight);
 
         if (Loader.isModLoaded("ComputerCraft")) {
             MTCScreen = new KeyBinding("key.traincraft.showMTCScreen", Keyboard.KEY_M, "key.categories.traincraft");
@@ -73,6 +82,12 @@ public class TCKeyHandler {
             riding=((EntitySeat) riding).parent;
         }
         if (riding instanceof AbstractTrains || riding instanceof AbstractZeppelin){
+            if (cameraLeft.getIsKeyPressed()) {
+                cameraOffset = Math.max(-1.5, cameraOffset - 0.3);
+            }
+            if (cameraRight.getIsKeyPressed()) {
+                cameraOffset = Math.min(1.5, cameraOffset + 0.3);
+            }
             if (up.getIsKeyPressed()) {
                 sendKeyControlsPacket(0);
             }
@@ -96,6 +111,9 @@ public class TCKeyHandler {
             if (FMLClientHandler.instance().getClient().gameSettings.keyBindSneak.getIsKeyPressed() && Keyboard.isKeyDown(Keyboard.KEY_F3)) {
                 sendKeyControlsPacket(404);
             }
+        } else {
+            //not riding a train: reset the camera offset
+            cameraOffset = 0;
         }
 
         if (riding instanceof Locomotive) {

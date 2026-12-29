@@ -361,3 +361,5 @@ builder.reqElev.name=Необходимая высота
 train.owner.name=Это не ваш поезд!
 train.locked.name=Заблокирован
 train.unlocked.name=Разблокирован
+key.traincraft.cameraLeft=Камера влево
+key.traincraft.cameraRight=Камера вправо

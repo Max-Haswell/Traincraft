@@ -641,3 +641,5 @@ key.traincraft.up=Góra
 key.traincraft.down=Dół
 key.traincraft.idle=Bezczynny
 key.traincraft.furnace=Piec
+key.traincraft.cameraLeft=Kamera w lewo
+key.traincraft.cameraRight=Kamera w prawo

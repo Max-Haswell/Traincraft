@@ -621,3 +621,5 @@ key.traincraft.up=Arriba
 key.traincraft.down=Abajo
 key.traincraft.idle=Paro 
 key.traincraft.furnace=Horno
+key.traincraft.cameraLeft=Cámara izquierda
+key.traincraft.cameraRight=Cámara derecha

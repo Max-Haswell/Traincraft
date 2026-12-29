@@ -101,3 +101,5 @@ item.tc:tcRailEmbeddedSuperLargeCurvedSlopeDynamic.name=Embutido inclinado curvo
 item.tc:tcRailSmallRoadCrossing.name=Cruzamento de trilho (Asfalto escuro)
 item.tc:tcRailSmallRoadCrossing1.name=Cruzamento de trilho (Asfalto claro)
 item.tc:tcRailSmallRoadCrossing2.name=Cruzamento de trilho (Asfalto cinza claro)
+key.traincraft.cameraLeft=Câmara esquerda
+key.traincraft.cameraRight=Câmera direita

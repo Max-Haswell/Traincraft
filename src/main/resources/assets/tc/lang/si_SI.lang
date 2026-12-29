@@ -362,3 +362,5 @@ entity.tc.Passenger Short Green.name=Potni�ki vagon
 entity.tc.Passenger Green Long.name=Potni�ki vagon
 entity.tc.Passenger Small Black.name=Potni�ki vagon
 entity.tc.Passenger Blue.name=Potni�ki vagon
+key.traincraft.cameraLeft=Kamera levo
+key.traincraft.cameraRight=Kamera desno

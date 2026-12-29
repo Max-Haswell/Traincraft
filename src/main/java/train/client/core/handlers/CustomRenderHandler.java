@@ -66,6 +66,7 @@ public class CustomRenderHandler {
                 : CommonUtil.floorDouble(player.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
         Vector2f dir = ItemTCRail.getDirectionVector(facing);
         String variant = item.getTrackType().getLabel().contains("EMBEDDED") ? "embedded" : "normal";
+        int pieceLength = 1;
 
         // Render
         GL11.glPushMatrix();
@@ -86,6 +87,7 @@ public class CustomRenderHandler {
                 length = 6;
             else if (item.getTrackType() == EnumTracks.VERY_LONG_STRAIGHT || item.getTrackType() == EnumTracks.EMBEDDED_VERY_LONG_STRAIGHT)
                 length = 12;
+            pieceLength = length;
 
             for (int i = 0; i < length; i++) {
                 float dx = dir.getX() * i;
@@ -400,7 +402,42 @@ public class CustomRenderHandler {
                 RenderTCRail.modelRightSwitchTurn.render(switchType, variant, facing, false, dx, 0, dz, r, g, b, a);
             }
         }
+        //highlight the blocks the track piece will occupy, so players can see what a
+        //curve or switch will replace before placing it (#197)
+        for (int i = 0; i < pieceLength; i++) {
+            drawHighlightCube(dir.getX() * i, dir.getY() * i);
+        }
         GL11.glPopMatrix();
+    }
+
+    private void drawHighlightCube(float dx, float dz) {
+        GL11.glBegin(GL11.GL_LINES);
+        GL11.glColor4f(0.0f, 0.0f, 0.0f, 0.5f);
+        GL11.glVertex3f(dx, 0, dz);
+        GL11.glVertex3f(dx + 1, 0, dz);
+        GL11.glVertex3f(dx + 1, 0, dz);
+        GL11.glVertex3f(dx + 1, 0, dz + 1);
+        GL11.glVertex3f(dx + 1, 0, dz + 1);
+        GL11.glVertex3f(dx, 0, dz + 1);
+        GL11.glVertex3f(dx, 0, dz + 1);
+        GL11.glVertex3f(dx, 0, dz);
+        GL11.glVertex3f(dx, 1, dz);
+        GL11.glVertex3f(dx + 1, 1, dz);
+        GL11.glVertex3f(dx + 1, 1, dz);
+        GL11.glVertex3f(dx + 1, 1, dz + 1);
+        GL11.glVertex3f(dx + 1, 1, dz + 1);
+        GL11.glVertex3f(dx, 1, dz + 1);
+        GL11.glVertex3f(dx, 1, dz + 1);
+        GL11.glVertex3f(dx, 1, dz);
+        GL11.glVertex3f(dx, 0, dz);
+        GL11.glVertex3f(dx, 1, dz);
+        GL11.glVertex3f(dx + 1, 0, dz);
+        GL11.glVertex3f(dx + 1, 1, dz);
+        GL11.glVertex3f(dx + 1, 0, dz + 1);
+        GL11.glVertex3f(dx + 1, 1, dz + 1);
+        GL11.glVertex3f(dx, 0, dz + 1);
+        GL11.glVertex3f(dx, 1, dz + 1);
+        GL11.glEnd();
     }
 
     private static int getLength(ItemTCRail item) {
