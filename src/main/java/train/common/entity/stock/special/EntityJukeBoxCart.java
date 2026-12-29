@@ -18,6 +18,7 @@ import net.minecraft.world.World;
 import train.common.Traincraft;
 import train.common.adminbook.ServerLogger;
 import train.common.api.*;
+import train.common.core.handlers.ConfigHandler;
 import train.common.core.util.MP3Player;
 import train.common.items.ItemRollingStock;
 import train.common.library.Info;
@@ -171,15 +172,17 @@ return 3;
             startStream();
         }
         if (Minecraft.getMinecraft().thePlayer != null && player != null && !isInvalid) {
-            float distance = (float) getDistanceSq(Minecraft.getMinecraft().thePlayer.posX,
+            double distSq = getDistanceSq(Minecraft.getMinecraft().thePlayer.posX,
                     Minecraft.getMinecraft().thePlayer.posY, Minecraft.getMinecraft().thePlayer.posZ);
-            if (distance >= volume * 1000.0F) {
+            double distance = Math.sqrt(distSq);
+            //use the real distance (was the squared distance) and the configurable listening range
+            if (distance >= ConfigHandler.JUKEBOX_LISTENING_RANGE) {
                 player.setVolume(0.0F);
             } else if (distance > 0) {
-                float attenuated = 100.0F / distance;
+                float attenuated = (float) (100.0F * (1.0F - (float) distance / ConfigHandler.JUKEBOX_LISTENING_RANGE));
                 player.setVolume(Math.min(volume, attenuated));
             }
-            if (distance == 0) invalidate();
+            if (distSq == 0) invalidate();
             if (isPlaying && rand.nextInt(5) == 0 && player.isPlaying()) {
                 int note = rand.nextInt(24) + 1;
                 worldObj.spawnParticle("note", posX, posY + 1.2D, posZ, note / 24.0D, 0.0D, 0.0D);

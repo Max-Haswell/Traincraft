@@ -274,7 +274,7 @@ public class GuiJukebox extends GuiScreen {
 
                     jukebox.locked = true;
                     button.displayString = "Locked";
-                    this.initGui();
+                    button.width = 43;
                 } else {
                     AxisAlignedBB box = jukebox.boundingBox.expand(5, 5, 5);
                     List lis3 = jukebox.worldObj.getEntitiesWithinAABBExcludingEntity(jukebox, box);
@@ -282,14 +282,14 @@ public class GuiJukebox extends GuiScreen {
                         for (Object o : lis3) {
                             Entity entity = (Entity) o;
                             if (entity instanceof EntityPlayer) {
-                                Traincraft.lockChannel.sendToServer(new PacketSetTrainLockedToClient(true, this.jukebox.getEntityId()));
+                                Traincraft.lockChannel.sendToServer(new PacketSetTrainLockedToClient(false, this.jukebox.getEntityId()));
                             }
                         }
                     }
 
                     jukebox.locked = false;
                     button.displayString = "UnLocked";
-                    this.initGui();
+                    button.width = 51;
                 }
             } else if (player != null) {
                 ebf.tim.utility.CommonUtil.sendChat(player, "You are not the owner");

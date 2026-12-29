@@ -24,6 +24,25 @@ public class ItemTCArmor extends ItemArmor {
 	private IIcon iconOverlay;
 	public int updateTicks=0;
 	private String iconName = "";
+
+	/**
+	 * The RGB values of the 16 dyes, indexed black(0) to white(15),
+	 * as hardcoded in vanilla ItemDye for 1.7.10.
+	 */
+	private static final int[] DYE_COLORS = new int[] {1973019, 11743532, 3887386, 5320730, 2437522, 8073150, 2651799, 11250603, 4408131, 14188952, 4312372, 14602026, 6719955, 12801229, 15435844, 15790320};
+
+	/**
+	 * convert a dye's damage value (0-15, white to black) into its RGB color
+	 */
+	private static int dyeDamageToRGB(int dyeDamage) {
+		int index = 15 - dyeDamage;
+		if (index < 0) {
+			index = 0;
+		} else if (index > 15) {
+			index = 15;
+		}
+		return DYE_COLORS[index];
+	}
 	
 	public ItemTCArmor(String iconName, ArmorMaterial material, int par3, int par4, int color) {
 		super(material, par3, par4);
@@ -124,7 +143,8 @@ public class ItemTCArmor extends ItemArmor {
 				nbttagcompound.setTag("display", nbttagcompound1);
 			}
 
-			nbttagcompound1.setInteger("color", par2);
+			//par2 is the dye's damage value, not an RGB color: convert it (#181)
+			nbttagcompound1.setInteger("color", dyeDamageToRGB(par2));
 		}
 	}
 

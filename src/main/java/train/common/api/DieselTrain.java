@@ -182,7 +182,7 @@ public abstract class DieselTrain extends Locomotive implements IFluidHandler {
 		if (!this.isLocoTurnedOn()) {
 			motionX *= 0.8;
 			motionZ *= 0.8;
-		} else if (ticksExisted%5==0 &&getTank().getFluidAmount()+100 < maxTank) {
+		} else if (ticksExisted%5==0 &&getTank().getFluidAmount()+500 < maxTank) {
 			FluidStack drain = null;
 			blocksToCheck = new TileEntity[]{CommonUtil.getTileEntity(worldObj, posX, posY - 1, posZ),
 					CommonUtil.getTileEntity(worldObj, posX, posY + 2, posZ),
@@ -203,27 +203,37 @@ public abstract class DieselTrain extends Locomotive implements IFluidHandler {
 					}
 				}
 			}
-			if(drain==null && frontLink instanceof LiquidTank && !(frontLink instanceof EntityBUnitEMDF7) && !(frontLink instanceof EntityBUnitEMDF3) && !(frontLink instanceof EntityBUnitDD35)){
-				if (getFluid() == null) {
-					drain = ((LiquidTank) frontLink).drain(ForgeDirection.UNKNOWN, new FluidStack(LiquidManager.DIESEL, 100), true);
-					if (drain == null){
-						drain = ((LiquidTank) frontLink).drain(ForgeDirection.UNKNOWN, new FluidStack(LiquidManager.REFINED_FUEL, 50), true);
+			//draw fuel from any coupled tank car (fixes #209: diesel locos get fuel from tank cars)
+			if (drain == null) {
+				for (AbstractTrains stock : consist) {
+					if (stock == this || !(stock instanceof LiquidTank)) {
+						continue;
 					}
-				} else if (getFluid().getFluid() == LiquidManager.DIESEL) {
-					drain = ((LiquidTank) frontLink).drain(ForgeDirection.UNKNOWN, new FluidStack(LiquidManager.DIESEL, 100), true);
-				} else {
-					drain = ((LiquidTank) frontLink).drain(ForgeDirection.UNKNOWN, new FluidStack(LiquidManager.REFINED_FUEL, 50), true);
-				}
-			} else if (drain==null && backLink instanceof LiquidTank && !(backLink instanceof EntityBUnitEMDF7) && !(backLink instanceof EntityBUnitEMDF3) && !(frontLink instanceof EntityBUnitDD35)){
-				if (getFluid() == null) {
-					drain = ((LiquidTank) backLink).drain(ForgeDirection.UNKNOWN, new FluidStack(LiquidManager.DIESEL, 100), true);
-					if (drain == null){
-						drain = ((LiquidTank) backLink).drain(ForgeDirection.UNKNOWN, new FluidStack(LiquidManager.REFINED_FUEL, 50), true);
+					//don't drain fuel from coupled B-unit locomotives, they need it themselves
+					if (stock instanceof EntityBUnitEMDF7 || stock instanceof EntityBUnitEMDF3 || stock instanceof EntityBUnitDD35) {
+						continue;
 					}
-				} else if (getFluid().getFluid() == LiquidManager.DIESEL) {
-					drain = ((LiquidTank) backLink).drain(ForgeDirection.UNKNOWN, new FluidStack(LiquidManager.DIESEL, 100), true);
-				} else {
-					drain = ((LiquidTank) backLink).drain(ForgeDirection.UNKNOWN, new FluidStack(LiquidManager.REFINED_FUEL, 100), true);
+					LiquidTank tankCar = (LiquidTank) stock;
+					if (tankCar.getTank() == null || tankCar.getTank().getFluid() == null) {
+						continue;
+					}
+					FluidStack carFluid = tankCar.getTank().getFluid();
+					//only accept the same fluid the loco is already running on (or any fluid if the tank is empty)
+					if (getFluid() != null && carFluid.getFluid() != null && carFluid.getFluid() != getFluid().getFluid()) {
+						continue;
+					}
+					int want = maxTank - getTank().getFluidAmount();
+					if (want <= 0) {
+						break;
+					}
+					int amount = Math.min(want, Math.min(500, carFluid.amount));
+					if (amount <= 0) {
+						continue;
+					}
+					drain = tankCar.drain(ForgeDirection.UNKNOWN, new FluidStack(carFluid.getFluid(), amount), true);
+					if (drain != null) {
+						break;
+					}
 				}
 			}
 			if (drain != null){

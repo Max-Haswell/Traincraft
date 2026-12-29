@@ -228,7 +228,14 @@ public class CommonUtil {
     }
 
     public static void playSound(Entity entity, String file, float volume, float pitch){
-        entity.worldObj.playSoundAtEntity(entity, file, volume, pitch);
+        //when a player is riding the entity, play the sound at the player's position:
+        //playing it at the entity's position makes the stereo pan follow the seat
+        //offset, so train sounds come out louder on one side (#647)
+        if (entity.riddenByEntity instanceof EntityPlayer) {
+            entity.worldObj.playSound(entity.riddenByEntity.posX, entity.riddenByEntity.posY, entity.riddenByEntity.posZ, file, volume, pitch, false);
+        } else {
+            entity.worldObj.playSoundAtEntity(entity, file, volume, pitch);
+        }
     }
 
     public static boolean stringContains(String s1, String... s2){
