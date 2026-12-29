@@ -86,7 +86,7 @@ public abstract class DieselTrain extends Locomotive implements IFluidHandler {
 				this.dataWatcher.updateObject(5, theTank.getFluid()!=null?theTank.getFluid().getUnlocalizedName():"");
 			}
 			if (isLocoTurnedOn() && theTank.getFluidAmount() >0) {
-				if (theTank.getFluid().amount <= 1) {
+				if (theTank.getFluid()!=null && theTank.getFluid().amount <= 1) {
 					motionX *= 0.94;
 					motionZ *= 0.94;
 				}

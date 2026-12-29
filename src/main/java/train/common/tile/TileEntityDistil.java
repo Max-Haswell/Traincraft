@@ -359,7 +359,7 @@ public class TileEntityDistil extends TileTraincraft implements IFluidHandler {
 	 *example:
 	 * return new int[]{11000, 1000};
 	 * may return null*/
-	public int[] getTankCapacity(){return null;}
+	public int[] getTankCapacity(){return new int[]{maxTank};}
 
 	/** defines the whitelist of fluid names for fluid tanks in order.
 	 * null will accept any fluid.
@@ -370,6 +370,7 @@ public class TileEntityDistil extends TileTraincraft implements IFluidHandler {
 
 	@Override
 	public int fill(@Nullable ForgeDirection from, FluidStack resource, boolean doFill){
+		if(resource==null || resource.getFluid()==null){return 0;}
 		if(getTankCapacity()==null){return resource.amount;}
 		int leftoverDrain=resource.amount;
 		for(int stack =0; stack<getTankCapacity().length;stack++) {
@@ -440,9 +441,10 @@ public class TileEntityDistil extends TileTraincraft implements IFluidHandler {
 
 	@Override
 	public FluidStack drain(@Nullable ForgeDirection from, FluidStack resource, boolean doDrain){
+		if(resource==null){return null;}
 		int leftoverDrain=resource.amount;
 		for(FluidTankInfo stack : getTankInfo(null)) {
-			if (stack.fluid.amount > 0 && (stack.fluid.getFluid()==null || stack.fluid.getFluid() == resource.getFluid())) {
+			if (stack.fluid != null && stack.fluid.amount > 0 && (stack.fluid.getFluid()==null || stack.fluid.getFluid() == resource.getFluid())) {
 				if(leftoverDrain>stack.fluid.amount){
 					leftoverDrain-=stack.fluid.amount;
 					if(doDrain){
