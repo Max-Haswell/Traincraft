@@ -24,6 +24,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import train.common.blocks.BlockTCRail;
 import train.common.blocks.BlockTCRailGag;
+import train.common.core.handlers.ConfigHandler;
 import train.common.items.TCRailTypes;
 import train.common.tile.TileTCRail;
 import train.common.tile.TileTCRailGag;
@@ -298,17 +299,12 @@ public class EntityBogie extends EntityMinecart implements IMinecart, IRoutableC
 		velocity[0] = motionSqrt * railPathX;
 		velocity[1] = motionSqrt * railPathZ;
 
-		if(velocity[2]!=0 || velocity[3]!=0) {
-			motionSqrt = Math.abs(velocity[2]) + Math.abs(velocity[3]);
-			velocity[2] = motionSqrt * railPathX;
-			velocity[3] = motionSqrt * railPathZ;
-		}
-
 		centerDiagonal(posX-xFloor,posZ-zFloor);
 
-		motionSqrt = Math.abs(velocity[0])+Math.abs(velocity[1])+Math.abs(velocity[2])+Math.abs(velocity[3]);
+		motionSqrt = Math.abs(velocity[0])+Math.abs(velocity[1]);
 		posY = j + 0.2+ yOffset;
-		setPositionRelative(railPathX*motionSqrt,0,railPathZ*motionSqrt);
+		//keep the coupling correction in world space and apply it on top of the diagonal movement
+		setPositionRelative(railPathX*motionSqrt + velocity[2],0,railPathZ*motionSqrt + velocity[3]);
 	}
 
 	public void centerDiagonal(double x, double z) {
@@ -335,19 +331,14 @@ public class EntityBogie extends EntityMinecart implements IMinecart, IRoutableC
 			railPathZ=0;
 			posZ=zFloor+0.5;
 		}
-		motionSqrt = Math.abs(velocity[0])+Math.abs(velocity[1]);
+		motionSqrt = Math.sqrt(velocity[0]*velocity[0] + velocity[1]*velocity[1]);
 		velocity[0] = motionSqrt * railPathX;
 		velocity[1] = motionSqrt * railPathZ;
 
-		if(velocity[2]!=0 || velocity[3]!=0) {
-			motionSqrt = Math.abs(velocity[2]) + Math.abs(velocity[3]);
-			velocity[2] = motionSqrt * railPathX;
-			velocity[3] = motionSqrt * railPathZ;
-		}
-
-		motionSqrt = Math.abs(velocity[0])+Math.abs(velocity[1])+Math.abs(velocity[2])+Math.abs(velocity[3]);
+		motionSqrt = Math.sqrt(velocity[0]*velocity[0] + velocity[1]*velocity[1]);
 		posY = j + 0.2+ yOffset-ySize;
-		setPositionRelative(railPathX*motionSqrt,0,railPathZ*motionSqrt);
+		//add the coupling correction (kept in world space) on top of the rail movement
+		setPositionRelative(railPathX*motionSqrt + velocity[2],0,railPathZ*motionSqrt + velocity[3]);
 
 	}
 
@@ -383,10 +374,10 @@ public class EntityBogie extends EntityMinecart implements IMinecart, IRoutableC
 		double norm = Math.abs(velocity[0])+Math.abs(velocity[1])+Math.abs(velocity[2])+Math.abs(velocity[3]);
 
 		if (lastTrack.blockMetadata==0||lastTrack.blockMetadata==2) {
-			setPositionRelative(0.0D, 0.0D, Math.copySign(norm, Math.abs(velocity[1])+ Math.abs(velocity[3])));
+			setPositionRelative(velocity[2], 0.0D, Math.copySign(norm, Math.abs(velocity[1])+ Math.abs(velocity[3])) + velocity[3]);
 		}
 		else {
-			setPositionRelative(Math.copySign(norm, Math.abs(velocity[0])+Math.abs(velocity[2])), 0.0D, 0.0D);
+			setPositionRelative(Math.copySign(norm, Math.abs(velocity[0])+Math.abs(velocity[2])) + velocity[2], 0.0D, velocity[3]);
 		}
 
 	}
@@ -434,10 +425,16 @@ public class EntityBogie extends EntityMinecart implements IMinecart, IRoutableC
 		railPathZ2 = (startZ + ((railPathZ / p2_c_norm) * radius)) - posZ;
 
         setPosition(startX + ((controlX / controlNorm) * radius), posY, startZ + ((controlZ / controlNorm) * radius));
-        setPositionRelative(Math.copySign(-norm_cpz * vnorm, railPathX2), 0.0D, Math.copySign(norm_cpx * vnorm, railPathZ2));
+        //divide by sqrt(2): both components carried the full magnitude before, which made trains
+        //run ~41% too fast (and derail) on curves and made the speedometer oscillate.
+        //the coupling correction (kept in world space) is applied on top of the tangential movement.
+        setPositionRelative(Math.copySign(-norm_cpz * vnorm / 1.4142135623730951, railPathX2) + velocity[2], 0.0D, Math.copySign(norm_cpx * vnorm / 1.4142135623730951, railPathZ2) + velocity[3]);
 
-		velocity[0] = Math.copySign(-norm_cpz * motionSqrt, railPathX2);
-		velocity[1] = Math.copySign(norm_cpx * motionSqrt, railPathZ2);
+		velocity[0] = Math.copySign(-norm_cpz * motionSqrt / 1.4142135623730951, railPathX2);
+		velocity[1] = Math.copySign(norm_cpx * motionSqrt / 1.4142135623730951, railPathZ2);
+		//gentle damping on curves so long consists can't build up speed and slide off the rails
+		velocity[0] *= 0.995;
+		velocity[1] *= 0.995;
 	}
 
 	private void limitSpeed(AbstractTrains host, double speedMagnitude) {
@@ -453,6 +450,9 @@ public class EntityBogie extends EntityMinecart implements IMinecart, IRoutableC
 			double overspeedFactor = speedMagnitude/maxSpeed;
 			velocity[0] /= overspeedFactor;
 			velocity[1] /= overspeedFactor;
+			//the linking/coupling correction is scaled the same way, so it can't push a car past the speed cap
+			velocity[2] /= overspeedFactor;
+			velocity[3] /= overspeedFactor;
 		}
 	}
 
@@ -551,7 +551,7 @@ public class EntityBogie extends EntityMinecart implements IMinecart, IRoutableC
 
 			//move on rails
 			isOnRail = true;
-			double speedMagnitude = Math.sqrt(Math.pow(velocity[0],2)+Math.pow(velocity[1],2))+Math.sqrt(Math.pow(velocity[2],2)+Math.pow(velocity[3],2));
+			double speedMagnitude = Math.sqrt(Math.pow(velocity[0],2)+Math.pow(velocity[1],2)+Math.pow(velocity[2],2)+Math.pow(velocity[3],2));
 			limitSpeed(host, speedMagnitude);
 			if (l instanceof BlockRailBase) {
 				this.yOffset=0.3425f;
@@ -561,8 +561,16 @@ public class EntityBogie extends EntityMinecart implements IMinecart, IRoutableC
 				moveOnTCRail(xFloor, yFloor, zFloor, l);
 			} else {
 				this.yOffset=1.3f;
-				posX+=(velocity[2]+velocity[0])*0.5;
-				posZ+=(velocity[3]+velocity[1])*0.5;
+				if (ConfigHandler.ALLOW_ROLLINGSTOCK_DERAIL) {
+					posX+=(velocity[2]+velocity[0])*0.5;
+					posZ+=(velocity[3]+velocity[1])*0.5;
+				} else {
+					//rollingstock is configured to never derail: keep the bogie on the last rail and stop
+					velocity[0]=0;
+					velocity[1]=0;
+					velocity[2]=0;
+					velocity[3]=0;
+				}
 				isOnRail = false;
 			}
 			velocity[2]=0;velocity[3]=0;
@@ -579,6 +587,12 @@ public class EntityBogie extends EntityMinecart implements IMinecart, IRoutableC
 			moveLength=Math.min(moveLength,railmax);
 		}
 		railMetadata = CommonUtil.getRailMeta(getWorld(), this, xFloor, yFloor, zFloor);
+		//capture the coupling correction: it is applied once after the stepping loop,
+		//otherwise it would be added on every 0.3-block step
+		double linkX = velocity[2];
+		double linkZ = velocity[3];
+		velocity[2]=0;
+		velocity[3]=0;
 		//actually move
 		while (moveLength>0) {
 			moveBogieVanilla(Math.min(0.3, moveLength));
@@ -628,6 +642,8 @@ public class EntityBogie extends EntityMinecart implements IMinecart, IRoutableC
 				}
 			}
 		}
+		//apply the coupling correction on top of the stepped vanilla-rail movement
+		setPositionRelative(linkX, 0.0D, linkZ);
 	}
 
 

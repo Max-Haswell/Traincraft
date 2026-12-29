@@ -53,6 +53,11 @@ public class ConfigHandler {
 	public static boolean ENABLE_SLOPE_ACCELERATION;
 	public static int MAX_TRUSTEES_ON_PADLOCK;
 
+	public static boolean ALLOW_ROLLINGSTOCK_DERAIL;
+	public static int JUKEBOX_LISTENING_RANGE;
+	public static int DISTILL_SUGARCANE_PER_BUCKET;
+	public static boolean CHUNKLOAD_VILLAGE_CARS;
+
 
 	public static void init(File configFile) {
 		Configuration cf = new Configuration(configFile);
@@ -107,6 +112,10 @@ public class ConfigHandler {
 			ENABLE_SLOPE_ACCELERATION = cf.get(CATEGORY_GENERAL,"ENABLE_SLOPE_ACCELERATION",true,"Defaults to true").getBoolean(true);
 			MAX_TRUSTEES_ON_PADLOCK = cf.get(CATEGORY_GENERAL, "MAX_TRUSTEES_ON_PADLOCK", false, "Maximum number of trustees allowed in the padlock menu.").getInt(30);
 			PUSHABLE_ROLLINGSTOCK = cf.get(CATEGORY_GENERAL, "ENABLE_PUSHING_ROLLINGSTOCK", true, "Defaults to true").getBoolean(true);
+			ALLOW_ROLLINGSTOCK_DERAIL = cf.get(CATEGORY_GENERAL, "ALLOW_ROLLINGSTOCK_DERAIL", true, "Set this to false if you want rollingstock to never derail: trains will simply stop at the end of the track instead of flying off").getBoolean(true);
+			JUKEBOX_LISTENING_RANGE = cf.getInt("JUKEBOX_LISTENING_RANGE", CATEGORY_GENERAL, 140, 1, 500, "The radius in blocks in which a player can hear a jukebox car's music");
+			DISTILL_SUGARCANE_PER_BUCKET = cf.getInt("DISTILL_SUGARCANE_PER_BUCKET", CATEGORY_GENERAL, 1, 1, 100, "How many buckets of fluid the still produces per sugar cane (or other burnable) put in. Default: 1");
+			CHUNKLOAD_VILLAGE_CARS = cf.getBoolean("CHUNKLOAD_VILLAGE_CARS", CATEGORY_GENERAL, true, "Set this to false to disable automatic chunkloading for rollingstock generated in villages, so only player owned/created trains keep their chunks loaded");
 
 		} catch (Exception e) {
 			Traincraft.tcLog.fatal("Traincraft had a problem loading its configuration\n" + e);
