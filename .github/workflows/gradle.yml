@@ -61,8 +61,16 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
+        set -e
         TAG="${{ github.event.release.tag_name }}"
         if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
           TAG="${{ github.event.inputs.tag }}"
         fi
-        gh release upload "$TAG" build/libs/* --repo "${{ github.repository }}"
+        echo "Publishing to release tag: $TAG"
+        echo "Files in build/libs:"
+        ls -la build/libs/
+        JAR="$(ls build/libs/*.jar | head -n 1)"
+        echo "Uploading: $JAR"
+        gh release upload "$TAG" "$JAR" --repo "${{ github.repository }}"
+        echo "Release assets after upload:"
+        gh release view "$TAG" --repo "${{ github.repository }}" --json assets --jq '.assets[].name'
