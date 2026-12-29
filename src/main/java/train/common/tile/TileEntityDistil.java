@@ -301,34 +301,36 @@ public class TileEntityDistil extends TileTraincraft implements IFluidHandler {
 		if (resultLiquid == null)
 			return;
 
-		int used = fill(null, resultLiquid, false);
-		if (used >= resultLiquid.amount)
-		{
-			fill(null, resultLiquid, true);
-			if (random.nextInt(plasticChance) == 0)
-				outputPlastic(plasticStack);
-			if (getTankInfo(0).fluid != null) {
-				amount = getTankInfo(0).fluid.amount;
-			}
-			if (getTankInfo(0).fluid != null) {
-				liquidItemID = getTankInfo(0).fluid.getFluidID();
-			}
+        int used = fill(null, resultLiquid, false);
+        if (used >= resultLiquid.amount)
+        {
+            fill(null, resultLiquid, true);
+            //only consume the input if the distillation actually produced output (#148)
+            if (slots[0].getItem().hasContainerItem(slots[0])) {
+                slots[0] = new ItemStack(slots[0].getItem().getContainerItem());
+            }
+            else {
+                slots[0].stackSize--;
+            }
+            if (slots[0].stackSize <= 0) {
+                slots[0] = null;
+            }
+            //plastic output is optional: a zero/negative chance or null stack must not crash (#148)
+            if (plasticChance > 0 && random.nextInt(plasticChance) == 0 && plasticStack != null)
+                outputPlastic(plasticStack);
+            if (getTankInfo(0).fluid != null) {
+                amount = getTankInfo(0).fluid.amount;
+            }
+            if (getTankInfo(0).fluid != null) {
+                liquidItemID = getTankInfo(0).fluid.getFluidID();
+            }
 
-			this.markDirty();
-			CommonUtil.markBlockForUpdate(this.getWorld(), this.xCoord, this.yCoord, this.zCoord);
-		}
+            this.markDirty();
+            CommonUtil.markBlockForUpdate(this.getWorld(), this.xCoord, this.yCoord, this.zCoord);
+        }
 
-		if (slots[0].getItem().hasContainerItem(slots[0])) {
-			slots[0] = new ItemStack(slots[0].getItem().getContainerItem());
-		}
-		else {
-			slots[0].stackSize--;
-		}
-		if (slots[0].stackSize <= 0) {
-			slots[0] = null;
-		}
-		this.syncTileEntity();
-	}
+        this.syncTileEntity();
+    }
 
 	private void outputPlastic(ItemStack plasticStack) {
 		if (slots[3] == null) {
@@ -432,35 +434,66 @@ public class TileEntityDistil extends TileTraincraft implements IFluidHandler {
 					leftoverDrain=0;
 				}
 				if(leftoverDrain==0){
+					if(doFill){
+						syncFluidDisplay();
+					}
 					return 0;
 				}
 			}
 		}
+		if(doFill){
+			syncFluidDisplay();
+		}
 		return leftoverDrain;
 	}
 
-	@Override
-	public FluidStack drain(@Nullable ForgeDirection from, FluidStack resource, boolean doDrain){
-		if(resource==null){return null;}
-		int leftoverDrain=resource.amount;
-		for(FluidTankInfo stack : getTankInfo(null)) {
-			if (stack.fluid != null && stack.fluid.amount > 0 && (stack.fluid.getFluid()==null || stack.fluid.getFluid() == resource.getFluid())) {
-				if(leftoverDrain>stack.fluid.amount){
-					leftoverDrain-=stack.fluid.amount;
-					if(doDrain){
-						stack.fluid.amount=0;
-					}
-				} else {
-					if(doDrain){
-						stack.fluid.amount-=leftoverDrain;
-					}
-					return null;
-				}
-			}
-		}
-		return resource;
+    /**
+     * refreshes the synced amount/liquidItemID values the fluid GUI displays,
+     * so the output tank shows current contents after fills and drains (#289)
+     */
+    private void syncFluidDisplay() {
+        FluidTankInfo info = getTankInfo(0);
+        if (info != null && info.fluid != null && info.fluid.getFluid() != null) {
+            amount = info.fluid.amount;
+            liquidItemID = info.fluid.getFluidID();
+        } else {
+            amount = 0;
+            liquidItemID = 0;
+        }
+        this.markDirty();
+        CommonUtil.markBlockForUpdate(this.getWorld(), this.xCoord, this.yCoord, this.zCoord);
+    }
 
-	}
+    @Override
+    public FluidStack drain(@Nullable ForgeDirection from, FluidStack resource, boolean doDrain){
+        if(resource==null){return null;}
+        int leftoverDrain=resource.amount;
+        int drainedTotal=0;
+        for(FluidTankInfo stack : getTankInfo(null)) {
+            if (stack.fluid != null && stack.fluid.amount > 0 && (stack.fluid.getFluid()==null || stack.fluid.getFluid() == resource.getFluid())) {
+                if(leftoverDrain>stack.fluid.amount){
+                    leftoverDrain-=stack.fluid.amount;
+                    drainedTotal+=stack.fluid.amount;
+                    if(doDrain){
+                        stack.fluid.amount=0;
+                    }
+                } else {
+                    drainedTotal+=leftoverDrain;
+                    if(doDrain){
+                        stack.fluid.amount-=leftoverDrain;
+                    }
+                    if(doDrain){
+                        syncFluidDisplay();
+                    }
+                    return new FluidStack(resource.fluid, drainedTotal);
+                }
+            }
+        }
+        if(doDrain){
+            syncFluidDisplay();
+        }
+        return new FluidStack(resource.fluid, drainedTotal);
+    }
 
 	/*
 	 * <h1>Fluid Management</h1>
@@ -479,7 +512,7 @@ public class TileEntityDistil extends TileTraincraft implements IFluidHandler {
 	@Override
 	public boolean canDrain(@Nullable ForgeDirection from, Fluid resource){
 		for(FluidTankInfo stack : getTankInfo(null)) {
-			if (stack.fluid.amount > 0 && (resource == null || stack.fluid.getFluid() == resource)) {
+			if (stack.fluid != null && stack.fluid.getFluid() != null && stack.fluid.amount > 0 && (resource == null || stack.fluid.getFluid() == resource)) {
 				return true;
 			}
 		}
