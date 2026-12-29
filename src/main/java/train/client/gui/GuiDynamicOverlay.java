@@ -394,7 +394,7 @@ public class GuiDynamicOverlay extends GuiScreen {
                 }
                 if (clipboard.length() == 6) {
                     colorCodeTextBox.setText(clipboard.toLowerCase());
-                } else if (clipboard.charAt(0) == '#') {
+                } else if (clipboard.length() > 0 && clipboard.charAt(0) == '#') {
                     colorCodeTextBox.setText(clipboard.substring(1, 7).toLowerCase());
                 }
                 setColorFromHex();

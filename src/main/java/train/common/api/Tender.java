@@ -27,14 +27,14 @@ public abstract class Tender extends Freight implements IFluidHandler {
      * @param quantity quantity
      */
     public Tender(World world, Fluid fluid, int quantity) {
-        this(new FluidStack(fluid, quantity), world, null);
+        this(fluid != null ? new FluidStack(fluid, quantity) : null, world, null);
     }
     public Tender(World world){
         super(world);
     }
 
     public Tender(World world, Fluid fluid, int quantity, FluidStack filter) {
-        this(new FluidStack(fluid, quantity), world, filter);
+        this(fluid != null ? new FluidStack(fluid, quantity) : null, world, filter);
     }
 
     private Tender(FluidStack fluid, World world, FluidStack filter) {
@@ -267,12 +267,15 @@ public abstract class Tender extends Freight implements IFluidHandler {
 
     @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
+        if (resource == null || resource.getFluid() == null) {
+            return 0;
+        }
         return theTank.fill(resource, doFill);
     }
 
     @Override
     public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
-        if (resource == null || !resource.isFluidEqual(theTank.getFluid())) {
+        if (resource == null || theTank.getFluid() == null || !resource.isFluidEqual(theTank.getFluid())) {
             return null;
         }
         return theTank.drain(resource.amount, doDrain);

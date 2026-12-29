@@ -30,7 +30,7 @@ public class LiquidTank extends EntityRollingStock implements ISidedInventory {
 	 * @param quantity
 	 */
 	public LiquidTank(World world, Fluid fluid, int quantity) {
-			this(new FluidStack(fluid, quantity), world);
+			this(fluid != null ? new FluidStack(fluid, quantity) : null, world);
 	}
 	public LiquidTank(World world) {
 		this(null, world);
@@ -125,7 +125,7 @@ public class LiquidTank extends EntityRollingStock implements ISidedInventory {
      * Handle mass depending on liquid amount
      */
     protected void handleMass() {
-        if (this.ticksExisted % 10 != 0 && theTank.getFluid().amount > 0) {
+        if (this.ticksExisted % 10 != 0 && theTank != null && theTank.getFluid() != null && theTank.getFluid().amount > 0) {
             this.mass = this.getDefaultMass();
             double preciseAmount = theTank.getFluid().amount;
             mass += (preciseAmount / 10000);//1 bucket = 1 kilo
@@ -387,12 +387,15 @@ public class LiquidTank extends EntityRollingStock implements ISidedInventory {
 
     @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
+        if (resource == null || resource.getFluid() == null) {
+            return 0;
+        }
         return theTank.fill(resource, doFill);
     }
 
     @Override
     public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
-        if (resource == null || !resource.isFluidEqual(theTank.getFluid())) {
+        if (resource == null || theTank.getFluid() == null || !resource.isFluidEqual(theTank.getFluid())) {
             return null;
         }
         return theTank.drain(resource.amount, doDrain);

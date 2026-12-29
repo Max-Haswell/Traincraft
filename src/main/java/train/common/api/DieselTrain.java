@@ -254,12 +254,15 @@ public abstract class DieselTrain extends Locomotive implements IFluidHandler {
 
 	@Override
 	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
+		if (resource == null || resource.getFluid() == null) {
+			return 0;
+		}
 		return theTank.fill(resource, doFill);
 	}
 
 	@Override
 	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
-		if (resource == null || !resource.isFluidEqual(theTank.getFluid())) {
+		if (resource == null || theTank.getFluid() == null || !resource.isFluidEqual(theTank.getFluid())) {
 			return null;
 		}
 		return theTank.drain(resource.amount, doDrain);
