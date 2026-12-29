@@ -5,35 +5,36 @@ name: Java CI with Gradle
 
 on:
   push:
-    branches: [ TC4.5-1.7.10 ]
+    branches: [ arena/c6881710-traincraft, TC4.5-1.7.10 ]
   pull_request:
-    branches: [ TC4.5-1.7.10 ]
+    branches: [ arena/c6881710-traincraft, TC4.5-1.7.10 ]
+  release:
+    types: [ published ]
 
 jobs:
   build:
 
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
-      
+    - uses: actions/checkout@v4
+
     - name: Install 7z and extract data
       run: |
         sudo apt-get install -y p7zip-full
-        mkdir ~/.gradle
-        mkdir ~/.gradle/caches
+        mkdir -p ~/.gradle/caches
         cd ~/.gradle/caches
-        7z x /home/runner/work/Traincraft-5/Traincraft-5/gradle/caches.7z.001 -y
-        cd /home/runner/work/Traincraft-5/Traincraft-5
-
+        7z x "$GITHUB_WORKSPACE/gradle/caches.7z.001" -y
+        cd "$GITHUB_WORKSPACE"
 
     - name: Set up JDK 8
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@v4
       with:
         distribution: temurin
         java-version: '8'
+
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
-      
+
     - name: setup with Gradle
       run: ./gradlew setupDecompWorkspace --refresh-dependencies idea
 
@@ -41,7 +42,8 @@ jobs:
       run: ./gradlew setupDecompWorkspace --refresh-dependencies build
 
     - name: Create artifact
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@v4
       with:
-        name: TC4-5-Experimental
+        name: Traincraft-1.0.0
         path: build/libs/*
+        if-no-files-found: error

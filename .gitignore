@@ -5,6 +5,13 @@ bin
 .metadata
 eclipse
 
+# backup / editor temp files
+*~
+*.orig
+*.bak
+*.rej
+*.swp
+
 # idea
 out
 .idea
