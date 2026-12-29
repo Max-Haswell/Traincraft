@@ -46,7 +46,7 @@ public class TileEntityDistil extends TileTraincraft implements IFluidHandler {
 		cookDuration = 400;//default is 200
 		random = new Random();
 		this.maxTank = 30000;
-		this.fluidTank = new FluidTankInfo[]{new FluidTankInfo(new FluidStack(CommonUtil.nullFluid,0),maxTank)};
+		this.fluidTank = new FluidTankInfo[]{new FluidTankInfo(new FluidStack(FluidRegistry.WATER,0),maxTank)};
 	}
 	@Override
 	public String getInventoryName(){
@@ -442,7 +442,7 @@ public class TileEntityDistil extends TileTraincraft implements IFluidHandler {
 	public FluidStack drain(@Nullable ForgeDirection from, FluidStack resource, boolean doDrain){
 		int leftoverDrain=resource.amount;
 		for(FluidTankInfo stack : getTankInfo(null)) {
-			if (stack.fluid.amount > 0 && (stack.fluid.getFluid()==CommonUtil.nullFluid || stack.fluid.getFluid() == resource.getFluid())) {
+			if (stack.fluid.amount > 0 && (stack.fluid.getFluid()==null || stack.fluid.getFluid() == resource.getFluid())) {
 				if(leftoverDrain>stack.fluid.amount){
 					leftoverDrain-=stack.fluid.amount;
 					if(doDrain){
@@ -465,7 +465,7 @@ public class TileEntityDistil extends TileTraincraft implements IFluidHandler {
 	 */
 	@Override
 	public FluidStack drain(@Nullable ForgeDirection from, int drain, boolean doDrain){
-		return drain(from, new FluidStack(CommonUtil.nullFluid, drain), doDrain);
+		return drain(from, new FluidStack(FluidRegistry.WATER, drain), doDrain);
 	}
 
 
