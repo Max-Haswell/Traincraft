@@ -10,6 +10,12 @@ on:
     branches: [ arena/c6881710-traincraft, TC4.5-1.7.10 ]
   release:
     types: [ published ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish the build to (e.g. v1.0.0)'
+        required: true
+        type: string
 
 jobs:
   build:
@@ -47,3 +53,14 @@ jobs:
         name: Traincraft-1.0.0
         path: build/libs/*
         if-no-files-found: error
+
+    - name: Publish build to Release
+      if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        TAG="${{ github.event.release.tag_name }}"
+        if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          TAG="${{ github.event.inputs.tag }}"
+        fi
+        gh release upload "$TAG" build/libs/* --repo "${{ github.repository }}"
