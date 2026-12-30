@@ -53,8 +53,9 @@ public class BlockAssemblyTableIII extends BlockDynamic {
 	@Override
 	public void breakBlock(World world, int i, int j, int k, Block par5, int par6) {
 		Random distilRand = new Random();
-		TileCrafterTierIII tileentitytierIII = (TileCrafterTierIII) CommonUtil.getTileEntity(world, i, j, k);
-		if (tileentitytierIII != null) {
+		TileEntity tileentitytierIIITE = CommonUtil.getTileEntity(world, i, j, k);
+		if (tileentitytierIIITE instanceof TileCrafterTierIII) {
+			TileCrafterTierIII tileentitytierIII = (TileCrafterTierIII) tileentitytierIIITE;
 			label0: for (int l = 0; l < tileentitytierIII.getSizeInventory()-8; l++) {
 				ItemStack itemstack = tileentitytierIII.getStackInSlot(l);
 				if (CommonUtil.isItemStackEmpty(itemstack)) {
@@ -92,8 +93,9 @@ public class BlockAssemblyTableIII extends BlockDynamic {
 
 	@Override
 	public void onBlockPlacedBy(World world, int i, int j, int k, EntityLivingBase entityliving, ItemStack stack) {
-		TileCrafterTierIII te = (TileCrafterTierIII) CommonUtil.getTileEntity(world, i, j, k);
-		if (te != null) {
+		TileEntity teRaw = CommonUtil.getTileEntity(world, i, j, k);
+		if (teRaw instanceof TileCrafterTierIII) {
+			TileCrafterTierIII te = (TileCrafterTierIII) teRaw;
 			int dir = CommonUtil.floorDouble((double) ((entityliving.rotationYaw * 4F) / 360F) + 0.5D) & 3;
 			te.setFacing(ebf.tim.utility.CommonUtil.getOrientation(dir == 0 ? 2 : dir == 1 ? 5 : dir == 2 ? 3 : 4));
 			CommonUtil.markBlockForUpdate(world, i, j, k);

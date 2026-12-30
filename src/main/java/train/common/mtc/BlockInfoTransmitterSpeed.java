@@ -21,7 +21,9 @@ public class BlockInfoTransmitterSpeed extends BlockContainer implements IPeriph
     @Override
     public IPeripheral getPeripheral(World world, int x, int y, int z, int side) {
         TileEntity tileEntity = CommonUtil.getTileEntity(world, x, y, z);
-        return (IPeripheral)tileEntity;
+        // Only expose a peripheral when the tile entity actually implements IPeripheral;
+        // casting blindly crashes when another mod's tile entity occupies the block.
+        return tileEntity instanceof IPeripheral ? (IPeripheral)tileEntity : null;
 
     }
 
