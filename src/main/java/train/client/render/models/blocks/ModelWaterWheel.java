@@ -45,36 +45,30 @@ public class ModelWaterWheel extends ModelBase {
 		float f3 = (float) (j >> 8 & 255) / 255.0F;
 		float f4 = (float) (j & 255) / 255.0F;
 		GL11.glColor4f(f1 * f2, f1 * f3, f1 * f4, 1);
+		// Lay the wheel vertical: the OBJ parser swaps axes so the flat wheel loads with its
+		// face in the X-Z plane; a Z-rotation stands it up (face in Y-Z, axle along X).
 		GL11.glRotatef(90,0,0,1);
-		int facing = CommonUtil.getBlockFacing(waterWheel.getWorldObj(), (int) waterWheel.xCoord, (int) waterWheel.yCoord, (int) waterWheel.zCoord);
-		if (facing == 3) {
-			GL11.glScalef(0.7f, 0.5f, 0.5f);
-			GL11.glScalef(1f, 0.36f, 0.36f);
-			GL11.glRotatef(90, 0, 1, 0);
-		}
-		if (facing == 1) {
-			GL11.glScalef(0.7f, 0.5f, 0.5f);
-			GL11.glScalef(1f, 0.36f, 0.36f);
-			GL11.glRotatef(-90, 0, 1, 0);
-		}
-		if (facing == 0) {
-			GL11.glScalef(0.5f, 0.5f, 0.7f);
-			GL11.glScalef(0.36f, 0.36f, 1f);
-		}
-		if (facing == 2) {
-			GL11.glScalef(0.5f, 0.5f, 0.7f);
-			GL11.glScalef(0.36f, 0.36f, 1f);
-			GL11.glRotatef(180, 0, 1, 0);
-		}
+		// Uniform scale so the ~5.9-unit model fits the 1-block space. The old per-facing
+		// non-uniform scales squashed the wheel into a distorted disc (wrong size/sideways).
+		GL11.glScalef(0.15f, 0.15f, 0.15f);
+		// Spin around the axle (X) before the facing rotations so the wheel spins in place for
+		// every facing; spinning around Z only worked for east/west and tumbled for north/south.
 		if (waterWheel.getFacing()!= ForgeDirection.UNKNOWN) {
 			long now = System.nanoTime();
 			int elapsed = (int) ((now - lastframe) / (1000 * 100));
 			wheel -= (float) elapsed / 300.0f;
 			lastframe = now;
-			//System.out.println(facing);
-			if (waterWheel.getFacing().ordinal() == 0 || waterWheel.getFacing().ordinal() == 3 || waterWheel.getFacing().ordinal() == 1 || waterWheel.getFacing().ordinal() == 1 || waterWheel.getFacing().ordinal() == 2) {
-				GL11.glRotatef(-(wheel + wheel1), 0F, 0F, 1F);
-			}
+			GL11.glRotatef(-(wheel + wheel1), 1F, 0F, 0F);
+		}
+		int facing = CommonUtil.getBlockFacing(waterWheel.getWorldObj(), (int) waterWheel.xCoord, (int) waterWheel.yCoord, (int) waterWheel.zCoord);
+		if (facing == 3) {
+			GL11.glRotatef(90, 0, 1, 0);
+		}
+		if (facing == 1) {
+			GL11.glRotatef(-90, 0, 1, 0);
+		}
+		if (facing == 2) {
+			GL11.glRotatef(180, 0, 1, 0);
 		}
 		this.render();
 		//GL11.glColor3f(1, 1, 1);

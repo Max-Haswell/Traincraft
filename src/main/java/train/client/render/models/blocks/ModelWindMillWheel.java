@@ -33,6 +33,8 @@ public class ModelWindMillWheel extends ModelBase {
 		// Move the object into the correct position on the block (because the OBJ's origin is the center of the object)
 		GL11.glTranslatef((float) x + 0.5f, (float) y + 1.43f, (float) z + 0.5f);
 
+		// Lay the wheel vertical: the OBJ parser swaps axes so the flat wheel loads with its
+		// face in the X-Z plane; a Z-rotation stands it up (face in Y-Z, axle along X).
 		GL11.glRotatef(90,0,0,1);
 		// Bind the texture, so that OpenGL properly textures our block.
 		fexcraft.tmt.slim.Tessellator.bindTexture(new ResourceLocation(Info.resourceLocation,Info.modelTexPrefix + "water_wheel_uv.png"));
@@ -45,18 +47,6 @@ public class ModelWindMillWheel extends ModelBase {
 		GL11.glColor4f(f1 * f2, f1 * f3, f1 * f4,1);
 		GL11.glScalef(0.45f, 0.45f, 0.45f);
 
-		int facing = CommonUtil.getBlockFacing(windMill.getWorldObj(), (int) windMill.xCoord, (int) windMill.yCoord, (int) windMill.zCoord);
-		if (facing == 3) {
-		}
-		if (facing == 1) {
-			GL11.glRotatef(180, 0, 1, 0);
-		}
-		if (facing == 0) {
-			GL11.glRotatef(-90, 0, 1, 0);
-		}
-		if (facing == 2) {
-			GL11.glRotatef(90, 0, 1, 0);
-		}
 		int windStrength = (int) (windMill.windClient + (((double) windMill.yCoord / 256) * 10));//* (windMill.yCoord - 64);
 		if (windMill.getWorldObj().isThundering()) {
 			windStrength *= 7.5;
@@ -70,11 +60,26 @@ public class ModelWindMillWheel extends ModelBase {
 		if (windStrength <= 0)
 			windStrength = 1;
 
+		// Spin around the axle (X) before the facing rotations so the wheel spins in place for
+		// every facing; spinning around Z only worked for east/west and tumbled for north/south.
 		long now = System.nanoTime();
 		int elapsed = (int) ((now - lastframe) / (1000 * (100 - (windStrength))));
 		wheel -= (float) elapsed / (250.0f);
 		lastframe = now;
-		GL11.glRotatef(-(wheel + wheel1), 0F, 0F, 1F);
+		GL11.glRotatef(-(wheel + wheel1), 1F, 0F, 0F);
+
+		int facing = CommonUtil.getBlockFacing(windMill.getWorldObj(), (int) windMill.xCoord, (int) windMill.yCoord, (int) windMill.zCoord);
+		if (facing == 3) {
+		}
+		if (facing == 1) {
+			GL11.glRotatef(180, 0, 1, 0);
+		}
+		if (facing == 0) {
+			GL11.glRotatef(-90, 0, 1, 0);
+		}
+		if (facing == 2) {
+			GL11.glRotatef(90, 0, 1, 0);
+		}
 
 		this.render();
 		//GL11.glColor3f(1, 1, 1);

@@ -43,7 +43,9 @@ public class ModelWindMill extends ModelBase {
 		float f4 = (float) (j & 255) / 255.0F;
 		GL11.glColor4f(f1 * f2, f1 * f3, f1 * f4, 1);
 		GL11.glScalef(0.5f, 0.5f, 0.5f);
-		GL11.glRotatef(90,0,0,1);
+		// The OBJ parser swaps axes so the tall tower (originally along Y) loads lying along Z.
+		// Rotate around X to stand it upright (along +Y) instead of leaving it lying sideways.
+		GL11.glRotatef(-90,1,0,0);
 		int facing = CommonUtil.getBlockFacing(windMill.getWorldObj(), (int) windMill.xCoord, (int) windMill.yCoord, (int) windMill.zCoord);
 		if (facing == 3) {
 		}

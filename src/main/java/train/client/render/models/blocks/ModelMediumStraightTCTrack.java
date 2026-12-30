@@ -37,6 +37,10 @@ public class ModelMediumStraightTCTrack extends ModelBase {
 		//GL11.glScalef(0.5f, 0.5f, 0.5f);
 		int facing = CommonUtil.getBlockFacing(tcRail.getWorldObj(), tcRail.xCoord, tcRail.yCoord, tcRail.zCoord);
 
+		// The OBJ parser swaps axes so the flat track model loads vertical (length along +Y).
+		// Rotate around X to lay it flat (length along Z, height along Y) before the facing spins.
+		GL11.glRotatef(90,1,0,0);
+
 		if (facing == 2) {
 			GL11.glRotatef(0, 0, 1, 0);
 		}
@@ -50,7 +54,6 @@ public class ModelMediumStraightTCTrack extends ModelBase {
 			GL11.glRotatef(180, 0, 1, 0);
 		}
 
-        GL11.glRotatef(90,0,0,1);
 		for (int i = 0; i < 3; i++) {
 			render(type);
 			GL11.glTranslatef(0.0f, 0.0f, -1.0f);

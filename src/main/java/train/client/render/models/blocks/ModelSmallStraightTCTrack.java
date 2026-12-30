@@ -63,7 +63,10 @@ public class ModelSmallStraightTCTrack extends ModelBase {
 		GL11.glTranslatef((float) x + 0.5f, (float) y, (float) z + 0.5f);
 
 		GL11.glColor4f(r, g, b, a);
-		GL11.glRotatef(90,0,0,1);
+
+		// The OBJ parser swaps axes so the flat track model loads vertical (length along +Y).
+		// Rotate around X to lay it flat (length along Z, height along Y) before the facing spins.
+		GL11.glRotatef(90,1,0,0);
 
 		if (facing == 3) {
 			GL11.glRotatef(-90, 0, 1, 0);

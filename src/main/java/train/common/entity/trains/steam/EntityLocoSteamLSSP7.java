@@ -91,8 +91,8 @@ return 1;
     @Override
     public float[][] getRenderScale(){return new float[][]{{1.0f, 1.0f, 1.0f}};}
     //these are separated for being fiddly.
-    @Override
-    public float[][] getRiderOffsets(){return new float[][]{{0,1.2f, 0f}};}
+	@Override
+	public float[][] getRiderOffsets(){return new float[][]{{0,0.0f, 0f}};}
     @Override
     public float[] getHitboxSize(){return new float[]{2.1f,2.1f,1.1f};}
     public TrainParticle[] getEffects(){
