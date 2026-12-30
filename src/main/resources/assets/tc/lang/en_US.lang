@@ -1545,3 +1545,4 @@ tc.book.page.32=Known bugs:\n- Sharp turns are not supported (close 180 turns)\n
 tc.book.page.33=Advice:\nDue to the bounding box issues, carts have to be attached and PULLED. Don't try to push\n\nRailcraft pull system has been deactivated on Traincraft loco. Use TC's system. \n
 tc.book.page.28=On the following pages you will find all the train workbench recipes and assembly table recipes.\nIt is however strongly suggested to try to discover the recipes by yourself...\n\nWe hope you will enjoy the mod!\n\nSpitfire4466 and MrBrutal
 tc.book.page.34=this page was intentionally left blank, as a joke.
+tc.book.page.29=Armors II: \nThe helmet cures poisons, helps you breathe under water, and gives night vision in dark places (not when riding an entity)\nThe chest regen half a heart every 5s.\nThe pants protect you against fire damage.\nThe boots absorb fall damage.\n
