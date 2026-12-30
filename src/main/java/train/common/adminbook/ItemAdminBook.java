@@ -119,9 +119,15 @@ public class ItemAdminBook extends Item {
         @Override
         public void fromBytes(ByteBuf bbuf) {
             String data = new String(bbuf.array(), StandardCharsets.UTF_8);
-            if (!data.isEmpty()) {
-                player = Integer.parseInt(data.substring(data.indexOf(":") + 1, data.indexOf(",")));
-                id = data.substring(data.indexOf(",") + 1);
+            int colon = data.indexOf(":");
+            int comma = data.indexOf(",", colon + 1);
+            if (!data.isEmpty() && colon >= 0 && comma > colon) {
+                try {
+                    player = Integer.parseInt(data.substring(colon + 1, comma));
+                } catch (NumberFormatException e) {
+                    player = 0;
+                }
+                id = data.substring(comma + 1);
             }
         }
 
@@ -261,11 +267,26 @@ public class ItemAdminBook extends Item {
         @Override
         public void fromBytes(ByteBuf bbuf) {
             String data = new String(bbuf.array(), StandardCharsets.UTF_8);
-            if (!data.isEmpty()) {
-                key = Integer.parseInt(data.substring(data.indexOf(":") + 1, data.indexOf(",")));
-                data = data.substring(data.indexOf(",") + 1);
-                ID = Integer.parseInt(data.substring(0, data.indexOf(",")));
-                datacsv = data.substring(data.indexOf(",") + 1);
+            int colon = data.indexOf(":");
+            int comma1 = data.indexOf(",", colon + 1);
+            if (!data.isEmpty() && colon >= 0 && comma1 > colon) {
+                try {
+                    key = Integer.parseInt(data.substring(colon + 1, comma1));
+                } catch (NumberFormatException e) {
+                    key = 0;
+                }
+                String rest = data.substring(comma1 + 1);
+                int comma2 = rest.indexOf(",");
+                if (comma2 >= 0) {
+                    try {
+                        ID = Integer.parseInt(rest.substring(0, comma2));
+                    } catch (NumberFormatException e) {
+                        ID = 0;
+                    }
+                    datacsv = rest.substring(comma2 + 1);
+                } else {
+                    datacsv = rest;
+                }
             }
         }
 

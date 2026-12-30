@@ -89,10 +89,24 @@ public class GuiSpeedTransmitter extends GuiScreen {
     protected void actionPerformed(GuiButton button) {
         if (button.id == 0) {
             TileInfoTransmitterSpeed its = (TileInfoTransmitterSpeed) CommonUtil.getTileEntity(transmitterBlock.getWorldObj(), transmitterBlock.xCoord, transmitterBlock.yCoord, transmitterBlock.zCoord);
-            its.setSpeed = Integer.parseInt(speedLimitTextField.getText());
-            Traincraft.itsChannel.sendToServer(new PacketSetSpeed(Integer.parseInt(speedLimitTextField.getText()), its.xCoord, its.yCoord, its.zCoord, 0));
-            its.nextUpdateSpeed(Integer.parseInt(nextSpeedLimitTextField.getText()), Double.parseDouble(nextSpeedXTextField.getText()), Double.parseDouble(nextSpeedYTextField.getText()), Double.parseDouble(nextSpeedZTextField.getText()));
-            Traincraft.itnsChannel.sendToAll(new PacketNextSpeed(Integer.parseInt(nextSpeedLimitTextField.getText()), its.xCoord, its.yCoord, its.zCoord, Double.parseDouble(nextSpeedXTextField.getText()), Double.parseDouble(nextSpeedYTextField.getText()), Double.parseDouble(nextSpeedZTextField.getText()), 0));
+            String speedLimit = speedLimitTextField.getText();
+            String nextLimit = nextSpeedLimitTextField.getText();
+            String nextX = nextSpeedXTextField.getText();
+            String nextY = nextSpeedYTextField.getText();
+            String nextZ = nextSpeedZTextField.getText();
+            //Validate all fields before parsing; invalid input must not crash the client.
+            if (isInteger(speedLimit)) {
+                its.setSpeed = Integer.parseInt(speedLimit);
+                Traincraft.itsChannel.sendToServer(new PacketSetSpeed(Integer.parseInt(speedLimit), its.xCoord, its.yCoord, its.zCoord, 0));
+            }
+            if (isInteger(nextLimit) && isDouble(nextX) && isDouble(nextY) && isDouble(nextZ)) {
+                int nextSpeed = Integer.parseInt(nextLimit);
+                double nextXD = Double.parseDouble(nextX);
+                double nextYD = Double.parseDouble(nextY);
+                double nextZD = Double.parseDouble(nextZ);
+                its.nextUpdateSpeed(nextSpeed, nextXD, nextYD, nextZD);
+                Traincraft.itnsChannel.sendToAll(new PacketNextSpeed(nextSpeed, its.xCoord, its.yCoord, its.zCoord, nextXD, nextYD, nextZD, 0));
+            }
         }
         mc.thePlayer.closeScreen();
     }
@@ -171,6 +185,16 @@ public class GuiSpeedTransmitter extends GuiScreen {
     public static boolean isInteger(String s) {
         try {
             Integer.parseInt(s);
+        } catch (NumberFormatException | NullPointerException e) {
+            return false;
+        }
+        // We can only get here if we do not return false.
+        return true;
+    }
+
+    public static boolean isDouble(String s) {
+        try {
+            Double.parseDouble(s);
         } catch (NumberFormatException | NullPointerException e) {
             return false;
         }

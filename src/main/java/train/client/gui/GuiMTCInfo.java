@@ -78,7 +78,7 @@ public class GuiMTCInfo extends GuiScreen {
 
     @Override
     protected void keyTyped(char par1, int par2) {
-        if (trainLevel.isFocused() && par2 == Keyboard.KEY_1 || par2 == Keyboard.KEY_2 || par2 == Keyboard.KEY_3 || par2 == Keyboard.KEY_4 || par2 == Keyboard.KEY_5 || par2 == Keyboard.KEY_6 || par2 == Keyboard.KEY_7 || par2 == Keyboard.KEY_8 || par2 == Keyboard.KEY_9 || par2 == Keyboard.KEY_0 || par2 == Keyboard.KEY_BACK) {
+        if (trainLevel.isFocused() && (par2 == Keyboard.KEY_1 || par2 == Keyboard.KEY_2 || par2 == Keyboard.KEY_3 || par2 == Keyboard.KEY_4 || par2 == Keyboard.KEY_5 || par2 == Keyboard.KEY_6 || par2 == Keyboard.KEY_7 || par2 == Keyboard.KEY_8 || par2 == Keyboard.KEY_9 || par2 == Keyboard.KEY_0 || par2 == Keyboard.KEY_BACK)) {
             trainLevel.textboxKeyTyped(par1, par2);
         }
 
@@ -94,7 +94,7 @@ public class GuiMTCInfo extends GuiScreen {
             if (!destination.isFocused() || !trainID.isFocused() || !trainLevel.isFocused()) {
                 mc.thePlayer.closeScreen();
                 theLocomotive.trainLevel = trainLevel.getText();
-                if (!trainLevel.getText().isEmpty()) {
+                if (!trainLevel.getText().isEmpty() && isInteger(trainLevel.getText())) {
                     Traincraft.mtlChannel.sendToServer(new PacketMTCLevelUpdate(theLocomotive.getEntityId(), Integer.parseInt(trainLevel.getText())));
                 }
 
