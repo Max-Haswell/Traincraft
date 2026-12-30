@@ -583,7 +583,9 @@ public class EntityBogie extends EntityMinecart implements IMinecart, IRoutableC
 		//try to adhere to limiter track
 		railmax = CommonUtil.getMaxRailSpeed(getWorld(), block, host, xFloor, yFloor, zFloor);
 		Block blockUp;
-		if(railmax!=0.4f){
+		//sensor/limiter rails from other mods may report 0: a zero limit must not freeze the train,
+		//treat 0 as "no speed limit" (#688)
+		if (railmax > 0 && railmax != 0.4f) {
 			moveLength=Math.min(moveLength,railmax);
 		}
 		railMetadata = CommonUtil.getRailMeta(getWorld(), this, xFloor, yFloor, zFloor);

@@ -187,7 +187,12 @@ public class CommonUtil {
     }
 
     public static int getRailMeta(IBlockAccess w, EntityMinecart cart, int x, int y, int z){
-        return ((BlockRailBase)w.getBlock(x,y,z)).getBasicRailMetadata(w,cart,x,y,z);
+        //mask off high bits (some mod rails, e.g. Railcraft sensor tracks, store track type in the
+        //upper metadata bits) and clamp to the entries EntityBogie.martix actually defines (0-9)
+        //so third-party rails can't drive the index out of range and stall rollingstock (#688)
+        int meta = ((BlockRailBase)w.getBlock(x,y,z)).getBasicRailMetadata(w,cart,x,y,z);
+        meta &= 0xF;
+        return meta >= 0 && meta < 10 ? meta : 0;
     }
 
     public static boolean setBlock(World w, int x, int y, int z, Block b, int meta){
