@@ -25,6 +25,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
 import train.common.Traincraft;
 import train.common.core.handlers.ConfigHandler;
+import train.common.items.ItemWrench;
 import train.common.core.handlers.FuelHandler;
 import train.common.core.network.PacketKeyPress;
 import train.common.library.GuiIDs;
@@ -44,6 +45,11 @@ public abstract class AbstractZeppelin extends Entity implements IInventory {
 	public int boatCurrentDamage;
 	public int boatTimeSinceHit;
 	public int boatRockDirection;
+	/*
+	 * Owner lock: zeppelins can be locked to their owner just like trains (#155)
+	 */
+	public boolean locked = false;
+	public String trainOwner = "";
 	/*
 	 * Unknown variables
 	 */
@@ -534,6 +540,9 @@ public abstract class AbstractZeppelin extends Entity implements IInventory {
 			}
 		}
 		nbttagcompound.setTag("Items", nbttaglist);
+		//owner lock state (#155)
+		nbttagcompound.setBoolean("locked", locked);
+		nbttagcompound.setString("trainOwner", trainOwner);
 	}
 
 	@Override
@@ -549,6 +558,13 @@ public abstract class AbstractZeppelin extends Entity implements IInventory {
 			if (j >= 0 && j < zeppInvent.length) {
 				zeppInvent[j] = ItemStack.loadItemStackFromNBT(nbttagcompound1);
 			}
+		}
+		//owner lock state (#155)
+		if (nbttagcompound.hasKey("locked")) {
+			this.locked = nbttagcompound.getBoolean("locked");
+		}
+		if (nbttagcompound.hasKey("trainOwner")) {
+			this.trainOwner = nbttagcompound.getString("trainOwner");
 		}
 	}
 
@@ -635,7 +651,32 @@ public abstract class AbstractZeppelin extends Entity implements IInventory {
 	public boolean interactFirst(EntityPlayer entityplayer) {
 
 		if (riddenByEntity != null && (riddenByEntity instanceof EntityPlayer) && riddenByEntity != entityplayer) { return true; }
+		//owner lock: toggle with a wrench, like trains (#155)
+		if (entityplayer.getHeldItem() != null && (entityplayer.getHeldItem().getItem() instanceof ItemWrench)) {
+			if (!worldObj.isRemote) {
+				if (entityplayer.getDisplayName().equals(this.trainOwner) || entityplayer.getGameProfile().getName().equals(this.trainOwner)
+						|| this.trainOwner.isEmpty() || entityplayer.canCommandSenderUseCommand(2, "")) {
+					locked = !locked;
+					CommonUtil.sendChat(entityplayer, locked ? "Locked." : "Unlocked.");
+				} else if (worldObj.isRemote) {
+					CommonUtil.sendChat(entityplayer, "You are not the owner!");
+				}
+			}
+			return true;
+		}
+		//a locked zeppelin can only be entered by its owner (#155)
+		if (locked && !(entityplayer.getDisplayName().equals(this.trainOwner) || entityplayer.getGameProfile().getName().equals(this.trainOwner)
+				|| this.trainOwner.isEmpty() || entityplayer.canCommandSenderUseCommand(2, ""))) {
+			if (worldObj.isRemote) {
+				CommonUtil.sendChat(entityplayer, "This zeppelin is locked.");
+			}
+			return true;
+		}
 		if (!worldObj.isRemote) {
+			//the first player to board becomes the owner, enabling the lock (#155)
+			if (this.trainOwner.isEmpty()) {
+				this.trainOwner = entityplayer.getGameProfile().getName();
+			}
 			entityplayer.mountEntity(this);
 		}
 		return true;

@@ -54,5 +54,11 @@ The Traincraft project welcomes contributions from anyone, provided they have si
 
 For developer environment setup, workspace initialization, coding guidelines, custom skin creation, and pull request steps, please refer to **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
+## Known mod conflicts
+These mods have been known to cause crashing and other problems with Traincraft. It is unlikely these conflicts will be fixed any time soon, if at all:
+
+- **Rails of War** — its rails and rolling stock conflict with Traincraft's railway system.
+- **WorldEdit and similar mods** — Traincraft rails don't play well with world editors; in most cases you will be fine unless you use them to modify tracks that already exist in the world.
+
 ## License
 Traincraft is licensed under a custom usage license tailored specifically for the project. It can be read [here](https://github.com/EternalBlueFlame/Traincraft-5/tree/TC4.5-1.7.10/LICENSE.md).
