@@ -358,6 +358,30 @@ public enum EnumTracks implements TrackRecord {
     public int getSwitchSize() {
         return switchSize;
     }
+
+    /**
+     * How many small TC rails this track piece is worth when broken (#278).
+     * Linear in the footprint: a 1x3 medium straight drops 3 small rails, a 5x5 turn drops 25, etc.
+     * Entries with an empty size string (left/right/embedded variants) inherit the count
+     * from the base track they belong to.
+     */
+    public int getDropCount() {
+        if (toolTip != null && toolTip.contains("x")) {
+            try {
+                String[] parts = toolTip.trim().split("x");
+                return Integer.parseInt(parts[0].trim()) * Integer.parseInt(parts[1].trim());
+            } catch (NumberFormatException e) {
+                return 1;
+            }
+        }
+        //variant entries carry no size: inherit from another entry using the same item
+        for (EnumTracks other : values()) {
+            if (other != this && other.item == this.item && other.toolTip != null && other.toolTip.contains("x")) {
+                return other.getDropCount();
+            }
+        }
+        return 1;
+    }
     @Override
     public String getItemToolTip() {
         return toolTip;

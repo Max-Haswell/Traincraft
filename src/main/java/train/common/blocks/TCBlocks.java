@@ -14,6 +14,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import train.common.Traincraft;
 import train.common.blocks.blockSwitch.*;
+import train.common.core.handlers.ConfigHandler;
 import train.common.blocks.slabs.*;
 import train.common.blocks.stairs.BlockBaseStairs;
 import train.common.blocks.switchStand.*;
@@ -55,10 +56,14 @@ public class TCBlocks {
 		TraincraftRegistry.registerBlock(bridgePillar,Traincraft.tcTab, Info.modID,"bridgePillar");
 		TraincraftRegistry.registerBlock(distilIdle,Traincraft.tcTab, Info.modID,"distilIdle");
 		TraincraftRegistry.registerBlock(distilActive,null, Info.modID,"distilActive");
-		TraincraftRegistry.registerBlock(assemblyTableI,Traincraft.tcTab, Info.modID,"assemblyTableI");
-		TraincraftRegistry.registerBlock(assemblyTableII,Traincraft.tcTab, Info.modID,"assemblyTableII");
-		TraincraftRegistry.registerBlock(assemblyTableIII,Traincraft.tcTab, Info.modID,"assemblyTableIII");
-		TraincraftRegistry.registerBlock(trainWorkbench,Traincraft.tcTab, Info.modID,"trainWorkbench");
+		if (!ConfigHandler.DISABLE_ASSEMBLY_TABLES) {
+			TraincraftRegistry.registerBlock(assemblyTableI,Traincraft.tcTab, Info.modID,"assemblyTableI");
+			TraincraftRegistry.registerBlock(assemblyTableII,Traincraft.tcTab, Info.modID,"assemblyTableII");
+			TraincraftRegistry.registerBlock(assemblyTableIII,Traincraft.tcTab, Info.modID,"assemblyTableIII");
+		}
+		if (!ConfigHandler.DISABLE_TRAIN_TABLE) {
+			TraincraftRegistry.registerBlock(trainWorkbench,Traincraft.tcTab, Info.modID,"trainWorkbench");
+		}
 		TraincraftRegistry.registerBlock(openFurnaceIdle,Traincraft.tcTab, Info.modID,"openFurnaceIdle");
 		TraincraftRegistry.registerBlock(openFurnaceActive,null, Info.modID,"openFurnaceActive");
 		TraincraftRegistry.registerBlock(lantern,Traincraft.tcTab, Info.modID,"lantern");

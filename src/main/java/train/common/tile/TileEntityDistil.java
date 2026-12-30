@@ -18,6 +18,7 @@ import train.common.api.LiquidManager.StandardTank;
 import train.common.api.blocks.TileTraincraft;
 import train.common.blocks.BlockDistil;
 import train.common.blocks.TCBlocks;
+import train.common.core.handlers.ConfigHandler;
 import train.common.library.BlockIDs;
 import train.common.library.Info;
 import train.common.recipes.DistilRecipes;
@@ -300,6 +301,10 @@ public class TileEntityDistil extends TileTraincraft implements IFluidHandler {
 		FluidStack resultLiquid = FluidContainerRegistry.getFluidForFilledItem(itemstack);
 		if (resultLiquid == null)
 			return;
+		//apply the configurable output ratio (#234): DISTILL_SUGARCANE_PER_BUCKET buckets per input item
+		if (ConfigHandler.DISTILL_SUGARCANE_PER_BUCKET > 1) {
+			resultLiquid = new FluidStack(resultLiquid.getFluid(), resultLiquid.amount * ConfigHandler.DISTILL_SUGARCANE_PER_BUCKET);
+		}
 
         int used = fill(null, resultLiquid, false);
         if (used >= resultLiquid.amount)

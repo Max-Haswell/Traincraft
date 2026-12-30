@@ -92,7 +92,17 @@ public class BlockTCRail extends Block {
 		if (tileEntity != null && (tileEntity.idDrop != null) && !world.isRemote) {
 			EntityPlayer player = tileEntity.lastPlayerToInteract;
 			if (player != null && !player.capabilities.isCreativeMode) {
-				this.dropBlockAsItem(world, i, j, k, new ItemStack(tileEntity.idDrop, 1, 0));
+				//drop rails proportional to the track's footprint (#278):
+				//a 1x3 medium straight gives back 3 small rails, a 5x5 turn gives 25, etc.
+				EnumTracks track = null;
+				String type = tileEntity.getType();
+				if (type != null) {
+					for (EnumTracks rail : EnumTracks.values()) {
+						if (rail.getLabel().equals(type)) { track = rail; break; }
+					}
+				}
+				int dropCount = track != null ? track.getDropCount() : 1;
+				this.dropBlockAsItem(world, i, j, k, new ItemStack(tileEntity.idDrop, dropCount, 0));
 			}
 		}
 		for(int x : matrixXZ){

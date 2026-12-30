@@ -46,6 +46,8 @@ public class ConfigHandler {
 	public static boolean PAINTBRUSH_DEFAULT_LOW_PERFORMANCE_MODE;
 	public static int HOLIDAY_SKINS;
 	public static boolean PUSHABLE_ROLLINGSTOCK;
+	public static boolean DISABLE_TRAIN_TABLE;
+	public static boolean DISABLE_ASSEMBLY_TABLES;
 
 	public static int TRACK_RENDER_DISTANCE;
 	public static boolean TRACK_OVERLAP;
@@ -112,6 +114,8 @@ public class ConfigHandler {
 			ENABLE_SLOPE_ACCELERATION = cf.get(CATEGORY_GENERAL,"ENABLE_SLOPE_ACCELERATION",true,"Defaults to true").getBoolean(true);
 			MAX_TRUSTEES_ON_PADLOCK = cf.get(CATEGORY_GENERAL, "MAX_TRUSTEES_ON_PADLOCK", false, "Maximum number of trustees allowed in the padlock menu.").getInt(30);
 			PUSHABLE_ROLLINGSTOCK = cf.get(CATEGORY_GENERAL, "ENABLE_PUSHING_ROLLINGSTOCK", true, "Defaults to true").getBoolean(true);
+			DISABLE_TRAIN_TABLE = cf.get(CATEGORY_GENERAL, "DISABLE_TRAIN_TABLE", false, "Set to true to not register the Traincraft assembly table, so players on servers with the table disabled by the server admin cannot craft/assemble rolling stock with it").getBoolean(false);
+			DISABLE_ASSEMBLY_TABLES = cf.get(CATEGORY_GENERAL, "DISABLE_ASSEMBLY_TABLES", false, "Set to true to not register the assembly tables I/II/III, so they cannot be placed or used").getBoolean(false);
 			ALLOW_ROLLINGSTOCK_DERAIL = cf.get(CATEGORY_GENERAL, "ALLOW_ROLLINGSTOCK_DERAIL", true, "Set this to false if you want rollingstock to never derail: trains will simply stop at the end of the track instead of flying off").getBoolean(true);
 			JUKEBOX_LISTENING_RANGE = cf.getInt("JUKEBOX_LISTENING_RANGE", CATEGORY_GENERAL, 140, 1, 500, "The radius in blocks in which a player can hear a jukebox car's music");
 			DISTILL_SUGARCANE_PER_BUCKET = cf.getInt("DISTILL_SUGARCANE_PER_BUCKET", CATEGORY_GENERAL, 1, 1, 100, "How many buckets of fluid the still produces per sugar cane (or other burnable) put in. Default: 1");
