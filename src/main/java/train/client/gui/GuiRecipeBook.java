@@ -78,7 +78,7 @@ public class GuiRecipeBook extends GuiScreen {
 
         addPage("", "", "left", null);
         addPage("", "", "right", null);
-        addPage("Welcome to the Traincraft guide! \nThis book contains everything you need to know about Traincraft.\n\nAuthors:\nSpitfire4466,\nMrbrutal\n\nBukkit port: \nDV8FromTheWorld\n\nThanks to CovertJaguar for his help and a great API.\n", "", "left", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.1", "Welcome to the Traincraft guide! \nThis book contains everything you need to know about Traincraft.\n\nAuthors:\nSpitfire4466,\nMrbrutal\n\nBukkit port: \nDV8FromTheWorld\n\nThanks to CovertJaguar for his help and a great API.\n"), "", "left", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartLocoBR80_DB.item), 20, 16));
                 add(new StackToDraw(new ItemStack(TCBlocks.trainWorkbench), 170, 16));
@@ -90,7 +90,7 @@ public class GuiRecipeBook extends GuiScreen {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartV60_DB.item), 160, 175));
             }
         });
-        addPage("Modelers:\nDAYdiecast,\nhelldiver,\nBlockStormTwo,\nChandlerBingUA.\n\nGitHub 1.7.10 port Team: \nEternal BlueFlame,\nNitroxydeX,\nFirEmerald,\nHagurd\n \nWebsite:\nhttps://traincraft.org", "", "right", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.2", "Modelers:\nDAYdiecast,\nhelldiver,\nBlockStormTwo,\nChandlerBingUA.\n\nGitHub 1.7.10 port Team: \nEternal BlueFlame,\nNitroxydeX,\nFirEmerald,\nHagurd\n \nWebsite:\nhttps://traincraft.org"), "", "right", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartLocoSteamAdler.item), 20, 16));
                 add(new StackToDraw(new ItemStack(TCBlocks.assemblyTableII), 170, 16));
@@ -103,21 +103,21 @@ public class GuiRecipeBook extends GuiScreen {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartCabooseLogging.item), 120, 175));
             }
         });
-        addPage("World generation:\n\n By default, petrol and oil sands will be generated in the world. If you don't want them, open Traincraft.cfg and change the line ENABLE_ORE_SPAWN from true to false.\nOnly the new ores will generate, the old ones can be transformed into the new ones in a crafting table.", "", "left", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.3", "World generation:\n\n By default, petrol and oil sands will be generated in the world. If you don't want them, open Traincraft.cfg and change the line ENABLE_ORE_SPAWN from true to false.\nOnly the new ores will generate, the old ones can be transformed into the new ones in a crafting table."), "", "left", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(BlockIDs.oreTC.block, 1, 1), 60, 160));
                 add(new StackToDraw(new ItemStack(BlockIDs.oreTC.block, 1, 2), 120, 160));
             }
         });
 
-        addPage("Keys:\nTo interact with the trains (e.g. enter, display the inventory) click above the shadow the train is casting on the ground.\nInside the locomotive press R to open up the GUI: This is where you can put fuel, water, additional cargo, set brakes, etc.\n", "", "right", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.4", "Keys:\nTo interact with the trains (e.g. enter, display the inventory) click above the shadow the train is casting on the ground.\nInside the locomotive press R to open up the GUI: This is where you can put fuel, water, additional cargo, set brakes, etc.\n"), "", "right", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(Items.coal), 60, 160));
                 add(new StackToDraw(new ItemStack(Items.water_bucket), 120, 160));
             }
         });
 
-        addPage("Use the W and S keys to move the locomotive forwards or backwards, respectively.\nPress H in the locomotive to activate the whistle.\nIn the Work Carts, press R to open up the Crafting Table and F for the Furnace.\n", "", "left", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.5", "Use the W and S keys to move the locomotive forwards or backwards, respectively.\nPress H in the locomotive to activate the whistle.\nIn the Work Carts, press R to open up the Crafting Table and F for the Furnace.\n"), "", "left", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartLocoBR80_DB.item), 20, 16));
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartGP7Red.item), 170, 16));
@@ -129,7 +129,7 @@ public class GuiRecipeBook extends GuiScreen {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartLocoBR01_DB.item), 140, 145));
             }
         });
-        addPage("Zeppelin:\nRight click on the Zeppelin to enter it. \nInside, press R to open its GUI. \nUse the WASD keys to move the zeppelin around. \nPress once Y to ascend or X to descend, To lock altitude, press C. \n", "", "right", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.6", "Zeppelin:\nRight click on the Zeppelin to enter it. \nInside, press R to open its GUI. \nUse the WASD keys to move the zeppelin around. \nPress once Y to ascend or X to descend, To lock altitude, press C. \n"), "", "right", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.airship.item), 20, 16));
                 add(new StackToDraw(new ItemStack(ItemIDs.balloon.item), 170, 16));
@@ -140,7 +140,7 @@ public class GuiRecipeBook extends GuiScreen {
 
             }
         });
-        addPage("Fuel:\nSteam locomotives need coal and water.\nTenders can only hold coal and water. Attach them to a steam locomotive, they will provide fuel and water for the loco.\nDiesel locos need diesel canisters (from distillation tower) or fuel from BC and Forestry.\n", "", "left", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.7", "Fuel:\nSteam locomotives need coal and water.\nTenders can only hold coal and water. Attach them to a steam locomotive, they will provide fuel and water for the loco.\nDiesel locos need diesel canisters (from distillation tower) or fuel from BC and Forestry.\n"), "", "left", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartTender.item), 20, 16));
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartLocomogulBlue.item), 170, 16));
@@ -153,20 +153,20 @@ public class GuiRecipeBook extends GuiScreen {
             }
         });
 
-        addPage("Electric locomotives need redstone or RF-based energy storages, they can also be powered by Electric tracks.\n\nHeat:\nHeat level is indicated by the heat bar in the HUD.\nHeat level will go to a normal state when the train is fueled but don't forget to put water in steam locomotive or it will overheat very fast.\n", "", "right", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.8", "Electric locomotives need redstone or RF-based energy storages, they can also be powered by Electric tracks.\n\nHeat:\nHeat level is indicated by the heat bar in the HUD.\nHeat level will go to a normal state when the train is fueled but don't forget to put water in steam locomotive or it will overheat very fast.\n"), "", "right", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartBR_E69.item), 20, 16));
                 add(new StackToDraw(new ItemStack(Items.redstone), 170, 16));
             }
         });
 
-        addPage("Heat level will go down to cold when there's no fuel.\nWait until the locomotive has heated up before trying to move. but be careful overheating can cause explosions...\n\nRouting:\nLocomotives can be routed using Railcraft routing track. Destination will show in the GUI, Sneak+Crowbar to reset. There is no space for tickets. Not 'Color=' compatible.", "", "left", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.9", "Heat level will go down to cold when there's no fuel.\nWait until the locomotive has heated up before trying to move. but be careful overheating can cause explosions...\n\nRouting:\nLocomotives can be routed using Railcraft routing track. Destination will show in the GUI, Sneak+Crowbar to reset. There is no space for tickets. Not 'Color=' compatible."), "", "left", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.firebox.item), 20, 16));
                 add(new StackToDraw(new ItemStack(Blocks.tnt), 170, 16));
             }
         });
-        addPage("Minecraft Horse Power - Mhp:\n\nLocomotives have different pulling abilities represented by their 'power' in Mhp.\nEach cart has a mass in tons which will affect the locomotive depending on its power.\nMass pulled affects the maximum speed, the brake rate and accelerate rate, as well as fuel consumption.\n", "", "right", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.10", "Minecraft Horse Power - Mhp:\n\nLocomotives have different pulling abilities represented by their 'power' in Mhp.\nEach cart has a mass in tons which will affect the locomotive depending on its power.\nMass pulled affects the maximum speed, the brake rate and accelerate rate, as well as fuel consumption.\n"), "", "right", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.stake.item), 20, 16));
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartLocoBR01_DB.item), 40, 165));
@@ -178,13 +178,13 @@ public class GuiRecipeBook extends GuiScreen {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartWatertransp.item), 160, 165));
             }
         });
-        addPage("Derailment:\n\nDo not go too fast on turns or your locomotives will derail!\n\nIt is recommended to slow down under 90km/h before turning or you will find yourself crashing off tracks.", "", "left", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.11", "Derailment:\n\nDo not go too fast on turns or your locomotives will derail!\n\nIt is recommended to slow down under 90km/h before turning or you will find yourself crashing off tracks."), "", "left", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(Items.skull, 1, 1), 20, 16));
             }
         });
 
-        addPage("Pulling:\nRight click both carts with a stake in your hand, it will say 'Attaching mode on', then make them collide and it will say 'Attached'.\nLocomotives have pulling capabilities, don't make too long trains with weak locomotives. Stats of the locomotive will be affected. (they can be seen on the top left corner when you open the locomotive's inventory).\n", "", "right", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.12", "Pulling:\nRight click both carts with a stake in your hand, it will say 'Attaching mode on', then make them collide and it will say 'Attached'.\nLocomotives have pulling capabilities, don't make too long trains with weak locomotives. Stats of the locomotive will be affected. (they can be seen on the top left corner when you open the locomotive's inventory).\n"), "", "right", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.stake.item), 20, 16));
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartCaboose.item), 40, 165));
@@ -196,25 +196,25 @@ public class GuiRecipeBook extends GuiScreen {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartCD742.item), 160, 165));
             }
         });
-        addPage("Chunk Loading:\n\nEach rolling stock can load one chunk around itself.\nTo start chunk loading, right click with chunk loader activator on the rolling stock.\nTo stop chunk loading, right click again.\n", "", "left", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.13", "Chunk Loading:\n\nEach rolling stock can load one chunk around itself.\nTo start chunk loading, right click with chunk loader activator on the rolling stock.\nTo stop chunk loading, right click again.\n"), "", "left", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.chunkLoaderActivator.item), 20, 16));
                 add(new StackToDraw(new ItemStack(Items.ender_pearl), 170, 16));
             }
         });
-        addPage("Colors:\n\nSome rolling stock has several textures and can be painted with dyes.\nThe rolling stock that can be painted will show the possible colors in the chat once placed in the world.\nTo paint, simply right click with the correct dye.\n\nLantern color is randomly picked, but you can set the hex color manually with a wrench", "", "right", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.14", "Colors:\n\nSome rolling stock has several textures and can be painted with dyes.\nThe rolling stock that can be painted will show the possible colors in the chat once placed in the world.\nTo paint, simply right click with the correct dye.\n\nLantern color is randomly picked, but you can set the hex color manually with a wrench"), "", "right", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(Items.dye, 1, 1), 20, 16));
                 add(new StackToDraw(new ItemStack(Items.dye, 1, 11), 170, 16));
             }
         });
-        addPage("Stock car:\n\nThe stock car is the only rolling stock that can be ridden by any animals and mobs.\nTo fill the stock car, either collide the animal with the car or use the animal/mob boarding tracks (Railcraft required).\nTo empty the car, use the disembark track (Railcraft required).\n", "", "left", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.15", "Stock car:\n\nThe stock car is the only rolling stock that can be ridden by any animals and mobs.\nTo fill the stock car, either collide the animal with the car or use the animal/mob boarding tracks (Railcraft required).\nTo empty the car, use the disembark track (Railcraft required).\n"), "", "left", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartStockCar.item), 20, 16));
                 add(new StackToDraw(new ItemStack(Items.skull, 1, 4), 170, 16));
             }
         });
-        addPage("A word about tracks I:\nCopper tracks will slow trains down.\nSteel tracks allow trains to go faster.\nSpeed controller track allows you to change the locomotive's max speed (hit with crowbar).\nThe energy track can be powered by redstone and will power electric trains, redstone power will be transmitted two tracks away.\n", "", "right", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.16", "A word about tracks I:\nCopper tracks will slow trains down.\nSteel tracks allow trains to go faster.\nSpeed controller track allows you to change the locomotive's max speed (hit with crowbar).\nThe energy track powers electric trains. It can be powered by redstone or by RF energy; whether it uses RF or redstone is controlled by the config option ENERGYTRACK_USES_RF in Traincraft.cfg. Redstone power will be transmitted two tracks away.\n"), "", "right", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(Blocks.rail), 17, 16));
                 add(new StackToDraw(new ItemStack(Blocks.rail), 17, 32));
@@ -229,20 +229,20 @@ public class GuiRecipeBook extends GuiScreen {
                 add(new StackToDraw(new ItemStack(Blocks.golden_rail), 170, 16));
             }
         });
-        addPage("A word about tracks II:\nTo check the current charge click the track with a crowbar.\nAn electric track connected to a redstone power source gets 1 energy unit every two ticks.\nLocomotive holding track will only hold TC locomotives. No boost is given, the previous speed is restored once released.\nAll tracks require Railcraft to be installed.", "", "left", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.17", "A word about tracks II:\nTo check the current charge click the track with a crowbar.\nAn electric track connected to a redstone power source gets 1 energy unit every two ticks.\nLocomotive holding track will only hold TC locomotives. No boost is given, the previous speed is restored once released.\nAll tracks require Railcraft to be installed."), "", "left", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(Blocks.activator_rail), 17, 16));
                 add(new StackToDraw(new ItemStack(Blocks.golden_rail), 170, 16));
             }
         });
 
-        addPage("Steel rails parts and copper rails parts are crafted inside RC Rolling Machine, tracks are assembled in vanilla workbench.\nTC boarding/disembarking track are designed to work only on the Stock Car. Animal boarding will take any nearby animal and put it inside a passing Stock Car. Mob boarding will affect any mob.\nDisembark will eject any mob inside the Stock Car.", "", "right", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.18", "Steel rails parts and copper rails parts are crafted inside RC Rolling Machine, tracks are assembled in vanilla workbench.\nTC boarding/disembarking track are designed to work only on the Stock Car. Animal boarding will take any nearby animal and put it inside a passing Stock Car. Mob boarding will affect any mob.\nDisembark will eject any mob inside the Stock Car."), "", "right", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(Blocks.detector_rail), 17, 16));
                 add(new StackToDraw(new ItemStack(Blocks.golden_rail), 170, 16));
             }
         });
-        addPage("Builder I:\n\nThe tracks builder has a very special inventory, in order to start it you must provide:\nBallast in the slot under it (planks, gravel, stone, ...).\nCoal in the fuel slot, Tracks in the slot under the fuel slot. The slot on the right of the builder will activate tunnel function when provided (not all blocks are accepted).\n", "", "left", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.19", "Builder I:\n\nThe tracks builder has a very special inventory, in order to start it you must provide:\nBallast in the slot under it (planks, gravel, stone, ...).\nCoal in the fuel slot, Tracks in the slot under the fuel slot. The slot on the right of the builder will activate tunnel function when provided (not all blocks are accepted).\n"), "", "left", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartBuilder.item), 20, 16));
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartBuilder.item), 60, 165));
@@ -250,7 +250,7 @@ public class GuiRecipeBook extends GuiScreen {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartFreightClosed.item), 100, 165));
             }
         });
-        addPage("Builder II:\n\nThe slots on top of the builder are roof slots, the builder will build a roof when provided (not all blocks are accepted). If you attach a freight cart to the builder, it will dump things in it.\n\n", "", "right", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.20", "Builder II:\n\nThe slots on top of the builder are roof slots, the builder will build a roof when provided (not all blocks are accepted). If you attach a freight cart to the builder, it will dump things in it.\n\n"), "", "right", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartBuilder.item), 20, 16));
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartBuilder.item), 60, 125));
@@ -258,7 +258,7 @@ public class GuiRecipeBook extends GuiScreen {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartFreightClosed.item), 100, 125));
             }
         });
-        addPage("Limitations:\n\nVERY IMPORTANT:\nLong trains imply limitations: Do not try to make sharp 180 turns, leave 3+ spaces between each 90 turn. Otherwise weird stuff may happen especially with very long trains.\n\nAlways PULL carts! Bounding boxes are buggy and unreliable!", "", "left", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.21", "Limitations:\n\nVERY IMPORTANT:\nLong trains imply limitations: Do not try to make sharp 180 turns, leave 3+ spaces between each 90 turn. Otherwise weird stuff may happen especially with very long trains.\n\nAlways PULL carts! Bounding boxes are buggy and unreliable!"), "", "left", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(Blocks.detector_rail), 20, 16));
                 add(new StackToDraw(new ItemStack(Blocks.rail), 170, 16));
@@ -271,7 +271,7 @@ public class GuiRecipeBook extends GuiScreen {
                 add(new StackToDraw(new ItemStack(ItemIDs.minecartCaboose.item), 160, 165));
             }
         });
-        addPage("Crafting:\nAll train parts are crafted in the train workbench,\n\nthen trains have to be assembled in the assembly tables.\n\nThere are three assembly tables:\n\nTierI - Iron age\nTierII - Steel age\nTierIII - Advanced age\n", "", "right", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.22", "Crafting:\nAll train parts are crafted in the train workbench,\n\nthen trains have to be assembled in the assembly tables.\n\nThere are three assembly tables:\n\nTierI - Iron age\nTierII - Steel age\nTierIII - Advanced age\n"), "", "right", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(TCBlocks.trainWorkbench), 20, 16));
                 add(new StackToDraw(new ItemStack(TCBlocks.assemblyTableI), 40, 165));
@@ -279,7 +279,7 @@ public class GuiRecipeBook extends GuiScreen {
                 add(new StackToDraw(new ItemStack(TCBlocks.assemblyTableIII), 140, 165));
             }
         });
-        addPage("Crafting steel:\nSteel is crafted in Open Hearth Furnace, supply iron ingots and graphite in the top slots, fuel in the bottom slot, \nand it will cook slowly into steel.\nYou can also use steel from other mods or use this steel in other mods.\n", "", "left", new ArrayList<StackToDraw>() {
+        addPage(bookText("tc.book.page.23", "Crafting steel:\nSteel is crafted in Open Hearth Furnace, supply iron ingots and graphite in the top slots, fuel in the bottom slot, \nand it will cook slowly into steel.\nYou can also use steel from other mods or use this steel in other mods.\n"), "", "left", new ArrayList<StackToDraw>() {
             {
                 add(new StackToDraw(new ItemStack(TCBlocks.openFurnaceIdle), 20, 16));
                 add(new StackToDraw(new ItemStack(TCBlocks.openFurnaceActive), 80, 155));
@@ -290,7 +290,7 @@ public class GuiRecipeBook extends GuiScreen {
             }
         });
 
-		addPage("Making diesel:\nDiesel is made in a distillation tower using petroleum or oil sands found in the world.\nInsert petroleum in the top slot and fuel in the bottom slot, also try reed.\nIt will cook into liquid diesel and give you plastic with a random chance depending on the input.\nTo get diesel into canisters, you must first craft them using plastic. Then put an empty one in the top right slot.", "", "right", new ArrayList<StackToDraw>() {
+		addPage(bookText("tc.book.page.24", "Making diesel:\nDiesel is made in a distillation tower using petroleum or oil sands found in the world.\nInsert petroleum in the top slot and fuel in the bottom slot, also try reed.\nIt will cook into liquid diesel and give you plastic with a random chance depending on the input.\nTo get diesel into canisters, you must first craft them using plastic. Then put an empty one in the top right slot."), "", "right", new ArrayList<StackToDraw>() {
 			{
 				add(new StackToDraw(new ItemStack(TCBlocks.distilIdle), 20, 16));
 				add(new StackToDraw(new ItemStack(TCBlocks.distilActive), 150, 40));
@@ -300,7 +300,7 @@ public class GuiRecipeBook extends GuiScreen {
 				add(new StackToDraw(new ItemStack(ItemIDs.rawPlastic.item), 167, 60));
 			}
 		});
-		addPage("Special pull I: \nYou can attach two locomotives together.\n\nTo do that: shift+click the locomotive you want to PULL with a stake in your hand. Then fuel it and wait until it heats up.\n\nNow put both locomotives in attaching mode. Then move attach them by moving one locomotive towards the other.", "", "left", new ArrayList<StackToDraw>() {
+		addPage(bookText("tc.book.page.25", "Special pull I: \nYou can attach two locomotives together.\n\nTo do that: shift+click the locomotive you want to PULL with a stake in your hand. Then fuel it and wait until it heats up.\n\nNow put both locomotives in attaching mode. Then move attach them by moving one locomotive towards the other."), "", "left", new ArrayList<StackToDraw>() {
 			{
 				add(new StackToDraw(new ItemStack(ItemIDs.minecartLocoBR80_DB.item), 20, 16));
 				add(new StackToDraw(new ItemStack(ItemIDs.stake.item), 170, 16));
@@ -312,7 +312,7 @@ public class GuiRecipeBook extends GuiScreen {
 				add(new StackToDraw(new ItemStack(ItemIDs.minecartCD742.item), 140, 165));
 			}
 		});
-		addPage("Special pull II: \nLocomotives have two states: 'Can pull' and 'Can be pulled'.\n'Can pull' means that the locomotive is able to pull any attach cart. But it can't be pulled.\n'Can be pulled' means that the locomotive behaves like a cart and can be pulled by another locomotive (which is in 'can pull' state). Attached locomotives share power.", "", "right", new ArrayList<StackToDraw>() {
+		addPage(bookText("tc.book.page.26", "Special pull II: \nLocomotives have two states: 'Can pull' and 'Can be pulled'.\n'Can pull' means that the locomotive is able to pull any attach cart. But it can't be pulled.\n'Can be pulled' means that the locomotive behaves like a cart and can be pulled by another locomotive (which is in 'can pull' state). Attached locomotives share power."), "", "right", new ArrayList<StackToDraw>() {
 			{
 				add(new StackToDraw(new ItemStack(ItemIDs.minecartLoco3.item), 20, 16));
 				add(new StackToDraw(new ItemStack(ItemIDs.stake.item), 170, 16));
@@ -324,7 +324,7 @@ public class GuiRecipeBook extends GuiScreen {
 				add(new StackToDraw(new ItemStack(ItemIDs.minecartCD742.item), 140, 165));
 			}
 		});
-		addPage("Armors I: \nThere are several armors in the mod.\nThree of them are mostly skins (engineer, ticket man and driver) with same caracteristics as leather armor.\nOn the contrary, the composite suit is an armor with special capabilities and strong resistance and durability.\nSee next page for details.", "", "left", new ArrayList<StackToDraw>() {
+		addPage(bookText("tc.book.page.27", "Armors I: \nThere are several armors in the mod.\nThree of them are mostly skins (engineer, ticket man and driver) with same caracteristics as leather armor.\nOn the contrary, the composite suit is an armor with special capabilities and strong resistance and durability.\nSee next page for details."), "", "left", new ArrayList<StackToDraw>() {
 			{
 				add(new StackToDraw(new ItemStack(ItemIDs.hat.item), 20, 16));
 				add(new StackToDraw(new ItemStack(ItemIDs.hat_ticketMan_paintable.item), 170, 16));
@@ -333,26 +333,26 @@ public class GuiRecipeBook extends GuiScreen {
 				add(new StackToDraw(new ItemStack(ItemIDs.pants_driver_paintable.item), 140, 165));
 			}
 		});
-		addPage("Armors II: \nThe helmet cures poisons, helps you breathe under water, and gives night vision in dark places (not when riding an entity)\nThe chest regen half a heart every 5s.\nThe pants protect you against fire damage.\nThe boots absorb fall damage.\n"+
-				"Ticket man, driver and composite armors are paintable (in train workbench)", "", "right", new ArrayList<StackToDraw>() {
+		addPage(bookText("tc.book.page.29", "Armors II: \nThe helmet cures poisons, helps you breathe under water, and gives night vision in dark places (not when riding an entity)\nThe chest regen half a heart every 5s.\nThe pants protect you against fire damage.\nThe boots absorb fall damage.\n"+
+				"Ticket man, driver and composite armors are paintable (in train workbench)"), "", "right", new ArrayList<StackToDraw>() {
 			{
 				add(new StackToDraw(new ItemStack(ItemIDs.helmet_suit_paintable.item), 20, 16));
 				add(new StackToDraw(new ItemStack(ItemIDs.reinforcedPlates.item), 170, 16));
 			}
 		});
-		addPage("Generators:\nThere are three generators in the mod.\nWater wheel, Wind mill, and Diesel Generator are RF generators. Water wheel has to be placed beside flowing water. Plug kinesis pipes to the sides.\nWind mill will produce various energy amount depending on wind strength.\nFill the Diesel Generator with diesel, power it with redstone, plug some kinesis pipes.\n","","left",new ArrayList<StackToDraw>() {
+		addPage(bookText("tc.book.page.30", "Generators:\nThere are three generators in the mod.\nWater wheel, Wind mill, and Diesel Generator are RF generators. Water wheel has to be placed beside flowing water. Plug kinesis pipes to the sides.\nWind mill will produce various energy amount depending on wind strength.\nFill the Diesel Generator with diesel, power it with redstone, plug some kinesis pipes.\n"),"","left",new ArrayList<StackToDraw>() {
 					{
 						add(new StackToDraw(new ItemStack(BlockIDs.windMill.block, 1, 4), 20, 16));
 						add(new StackToDraw(new ItemStack(BlockIDs.waterWheel.block, 1, 4), 170, 16));
 					}
 				});
-		addPage("Villager\n\nTraincraft adds a new villager and a train station to village generation.\n\nThe villager will trade all traincraft items with you upon various prices.\n","","right",new ArrayList<StackToDraw>() {
+		addPage(bookText("tc.book.page.31", "Villager\n\nTraincraft adds a new villager and a train station to village generation.\n\nThe villager will trade all traincraft items with you upon various prices.\n"),"","right",new ArrayList<StackToDraw>() {
 					{
 						add(new StackToDraw(new ItemStack(ItemIDs.jacket_driver_paintable.item, 1, 4), 20, 16));
 						add(new StackToDraw(new ItemStack(ItemIDs.hat_driver_paintable.item, 1, 4), 170, 16));
 					}
 				});
-		addPage("Known bugs:\n- Sharp turns are not supported (close 180 turns)\n- When coming backwards from the Curve of a switch too slow Switchstate can be false\n- Jukebox Volume incorrect after rejoin/restart\n- Don't use 4 TC Slopes in a row!\n- TC Slopes won't work above about y=160 ",
+		addPage(bookText("tc.book.page.32", "Known bugs:\n- Sharp turns are not supported (close 180 turns)\n- When coming backwards from the Curve of a switch too slow Switchstate can be false\n- Jukebox Volume incorrect after rejoin/restart\n- Don't use 4 TC Slopes in a row!\n- TC Slopes won't work above about y=160 "),
 				"", "left", new ArrayList<StackToDraw>() {
 					{
 						add(new StackToDraw(new ItemStack(Items.skull, 1, 4), 20, 16));
@@ -360,7 +360,7 @@ public class GuiRecipeBook extends GuiScreen {
 					}
 				});
 
-		addPage("Advice:\nDue to the bounding box issues, carts have to be attached and PULLED. Don't try to push\n\nRailcraft pull system has been deactivated on Traincraft loco. Use TC's system. \n","","right",new ArrayList<StackToDraw>() {
+		addPage(bookText("tc.book.page.33", "Advice:\nDue to the bounding box issues, carts have to be attached and PULLED. Don't try to push\n\nRailcraft pull system has been deactivated on Traincraft loco. Use TC's system. \n"),"","right",new ArrayList<StackToDraw>() {
 					{
 						add(new StackToDraw(new ItemStack(ItemIDs.minecartTankWagon_DB.item), 20, 16));
 						add(new StackToDraw(new ItemStack(BlockIDs.oreTC.block), 170, 16));
@@ -373,7 +373,7 @@ public class GuiRecipeBook extends GuiScreen {
 					}
 				});
 
-		addPage("On the following pages you will find all the train workbench recipes and assembly table recipes.\nIt is however strongly suggested to try to discover the recipes by yourself...\n\nWe hope you will enjoy the mod!\n\nSpitfire4466 and MrBrutal", "", "left", new ArrayList<StackToDraw>() {
+		addPage(bookText("tc.book.page.28", "On the following pages you will find all the train workbench recipes and assembly table recipes.\nIt is however strongly suggested to try to discover the recipes by yourself...\n\nWe hope you will enjoy the mod!\n\nSpitfire4466 and MrBrutal"), "", "left", new ArrayList<StackToDraw>() {
 			{
 				add(new StackToDraw(new ItemStack(TCBlocks.trainWorkbench), 20, 16));
 				add(new StackToDraw(new ItemStack(ItemIDs.hat.item), 40, 155));
@@ -381,7 +381,7 @@ public class GuiRecipeBook extends GuiScreen {
 				add(new StackToDraw(new ItemStack(ItemIDs.overalls.item), 140, 155));
 			}
 		});
-		addPage("this page was intentionally left blank, as a joke.","","right",null);
+		addPage(bookText("tc.book.page.34", "this page was intentionally left blank, as a joke."),"","right",null);
 		if(recipeListWB==null || recipeListWB.size()<1){
 			recipeListWB= RecipeBookHandler.workbenchListCleaner(TrainCraftingManager.getInstance().getRecipeList());
 			recipeList = RecipeBookHandler.assemblyListCleaner(TierRecipeManager.getInstance().getRecipeList());
@@ -428,6 +428,16 @@ public class GuiRecipeBook extends GuiScreen {
             rightPageImage.add(image);
             rightPageItemStacks.add(stacks);
         }
+    }
+
+    /**
+     * Translate a book page through the Minecraft language system (#240), falling back to the
+     * built-in English text when no translation exists. I18n.format returns the key itself when
+     * the key is absent, which is how we detect a missing translation.
+     */
+    private static String bookText(String key, String english) {
+        String translated = net.minecraft.client.resources.I18n.format(key);
+        return translated.equals(key) ? english : translated;
     }
 
     /**
