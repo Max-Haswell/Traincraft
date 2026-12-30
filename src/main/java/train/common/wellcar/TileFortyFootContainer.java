@@ -78,6 +78,9 @@ public class TileFortyFootContainer extends TileTraincraft {
         super.readFromNBT(nbt);
         inventory = slots;
         currentColor = nbt.getInteger("currentColor");
+        if (currentColor < 0 || currentColor >= getAvailableColors().size()) {
+            currentColor = 0;
+        }
     }
 
     @Override
