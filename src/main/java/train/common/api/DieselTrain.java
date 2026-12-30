@@ -222,18 +222,18 @@ public abstract class DieselTrain extends Locomotive implements IFluidHandler {
 					if (getFluid() != null && carFluid.getFluid() != null && carFluid.getFluid() != getFluid().getFluid()) {
 						continue;
 					}
-					int want = maxTank - getTank().getFluidAmount();
-					if (want <= 0) {
-						break;
-					}
-					int amount = Math.min(want, Math.min(500, carFluid.amount));
-					if (amount <= 0) {
-						continue;
-					}
-					drain = tankCar.drain(ForgeDirection.UNKNOWN, new FluidStack(carFluid.getFluid(), amount), true);
-					if (drain != null) {
-						break;
-					}
+				int want = maxTank - getTank().getFluidAmount();
+				if (want <= 0) {
+					break;
+				}
+				int take = Math.min(want, Math.min(500, carFluid.amount));
+				if (take <= 0) {
+					continue;
+				}
+				drain = tankCar.drain(ForgeDirection.UNKNOWN, new FluidStack(carFluid.getFluid(), take), true);
+				if (drain != null) {
+					break;
+				}
 				}
 			}
 			if (drain != null){
