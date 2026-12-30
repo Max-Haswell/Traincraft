@@ -173,6 +173,7 @@ public class ComponentVillageTrainstation extends StructureVillagePieces.Village
 		int l1 = this.getZWithOffset(6, 8);
 
 		if (structureboundingbox.isVecInside(j1, k1, l1)) {
+			try {
 			int rD = random.nextInt(8);
 			EntityRollingStock cart = new EntityCabooseLogging(world);
 			if (rD == 0)
@@ -200,12 +201,16 @@ public class ComponentVillageTrainstation extends StructureVillagePieces.Village
 			}
 			ebf.tim.utility.CommonUtil.spawnEntity(world, cart);
 			cart.setInformation("VillagerJoe", "VillagerJoe", cart.getCartItem().getItem().getItemStackDisplayName(cart.getCartItem()), -1);
+			} catch (Throwable t) {
+				//a failure to spawn a village train must never crash world generation (#696)
+			}
 		}
 		int j2 = this.getXWithOffset(3, 8);
 		int k2 = this.getYWithOffset(1);
 		int l2 = this.getZWithOffset(3, 8);
 
 		if (structureboundingbox.isVecInside(j2, k2, l2)) {
+			try {
 			int rD = random.nextInt(8);
 			EntityRollingStock cart = new EntityFreightWood2(world);
 			if (rD == 0)
@@ -231,6 +236,9 @@ public class ComponentVillageTrainstation extends StructureVillagePieces.Village
 				cart.setColor("Brown");
 			}
 			ebf.tim.utility.CommonUtil.spawnEntity(world, cart);
+			} catch (Throwable t) {
+				//a failure to spawn a village train must never crash world generation (#696)
+			}
 		}
 
 		return true;

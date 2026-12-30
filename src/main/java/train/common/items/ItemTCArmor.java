@@ -154,7 +154,8 @@ public class ItemTCArmor extends ItemArmor {
 	@Override
 	public void removeColor(ItemStack par1ItemStack)
 	{
-		if (color==0)
+		//only dyeable armor (which has an overlay color, color != 0) can carry a custom color (#181)
+		if (color!=0)
 		{
 			NBTTagCompound nbttagcompound = par1ItemStack.getTagCompound();
 
